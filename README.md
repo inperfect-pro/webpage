@@ -30,6 +30,10 @@ The skills, example systems and track record are in `src/lib/data/content.ts`, a
 
 To add a technology, add it to `techs` and give it an icon in `src/lib/data/icons.ts`. Every flavour and the tests pick it up.
 
+## The door without a sign
+
+The black hole at the end of the row leads to `/void`, a roast. It isn't in `flavours`, so it has no name on the entrance, and search engines are asked not to index it. Its jokes are in `src/lib/themes/void.ts` and `src/routes/void/+page.svelte`. The jobs in it follow `record`, and a test checks that none is missing.
+
 ## Adding a flavour
 
 1. Add it to `flavours` in `content.ts`, and its light to `inside` in `src/routes/+page.svelte`.

@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import Door from '#lib/components/Door.svelte';
+	import Scene from '#lib/components/Scene.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import Sweep from '#lib/components/Sweep.svelte';
 	import { flavours, profile, type FlavourId } from '#lib/data/content.ts';
+	import { Hole } from '#lib/themes/hole.ts';
 
 	const inside: Record<FlavourId, string> = {
 		medieval: '#f3c66b',
@@ -18,11 +20,11 @@
 		ink: '#e6e9e6'
 	};
 
-	let entering = $state<FlavourId | null>(null);
+	let entering = $state<FlavourId | 'void' | null>(null);
 	let origin = $state('50% 50%');
 
 	/** Opens the door and walks through it before the page changes. */
-	function enter(event: MouseEvent, id: FlavourId) {
+	function enter(event: MouseEvent, id: FlavourId | 'void') {
 		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 		event.preventDefault();
@@ -38,7 +40,7 @@
 <Seo path="/" color="#0c0a12" />
 
 <div class="hall">
-	<main id="main" tabindex="-1" class={['scene', { entering }]} style:transform-origin={origin}>
+	<main id="main" tabindex="-1" class={['scene', { entering: entering && entering !== 'void', swallowed: entering === 'void' }]} style:transform-origin={origin}>
 		<div class="words">
 			<h1>Choose your flavour</h1>
 			<p class="text-lead">
@@ -58,11 +60,17 @@
 							</a>
 						</li>
 					{/each}
+					<!-- Nothing on the page says what this one is. Only a screen reader is told that it's there. -->
+					<li>
+						<a class="void" href="/void" aria-label="A black hole, with no sign on it" onclick={(e) => enter(e, 'void')}>
+							<span class="door"><span class="pull"><Scene stage={Hole} /></span></span>
+						</a>
+					</li>
 				</ul>
 			</Sweep>
 		</div>
 	</main>
-	{#if entering}<div class="veil" style:background-color={inside[entering]}></div>{/if}
+	{#if entering}<div class="veil" style:background-color={entering === 'void' ? '#000' : inside[entering]}></div>{/if}
 </div>
 
 <style>
@@ -90,6 +98,27 @@
 	.entering {
 		transform: scale(5.5);
 		transition: transform 0.95s 0.35s cubic-bezier(0.7, 0, 0.9, 0.6);
+	}
+	/* The whole hall goes down the hole, not just the visitor. */
+	.swallowed {
+		transform: rotate(-250deg) scale(0);
+		transition: transform 1.2s cubic-bezier(0.7, 0, 0.84, 0);
+	}
+	.void {
+		outline-offset: 0;
+	}
+	.void .door {
+		position: relative;
+		aspect-ratio: 1 / 2;
+	}
+	/* It reaches past its own place in the row. */
+	.pull {
+		position: absolute;
+		inset: -0.5rem -1.1rem;
+		transition: transform 0.9s cubic-bezier(0.3, 0, 0.2, 1);
+	}
+	.void:is(:hover, :focus-visible) .pull {
+		transform: scale(1.12) rotate(-9deg);
 	}
 	h1 {
 		font-size: clamp(2rem, 6.6vw, 5rem);

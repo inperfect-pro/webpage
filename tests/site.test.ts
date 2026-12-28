@@ -3,6 +3,7 @@ import { flavours, groups, record, scenarios, techs } from '../src/lib/data/cont
 import { icons } from '../src/lib/data/icons.ts';
 import { placeShells, placeSystem } from '../src/lib/fireworks/layout.ts';
 import { parts, run, script, verdicts, type PartId } from '../src/lib/harness.ts';
+import { jobs, pile, rack, straps } from '../src/lib/themes/void.ts';
 import { voiced, type Voice } from '../src/lib/voice.ts';
 
 const ids = new Set(techs.map((t) => t.id));
@@ -77,5 +78,19 @@ describe('voices', () => {
 			expect(job.steps.every((s) => s.text)).toBe(true);
 		}
 		expect(voice.harness.steps).toHaveLength(script.length);
+	});
+});
+
+describe('the door without a sign', () => {
+	it('roasts every job in the record, in the order they happened', () => {
+		expect(jobs.map((j) => j.years)).toEqual(record.map((r) => r.years).reverse());
+	});
+	it('has a strap for every part of the harness', () => {
+		expect(Object.keys(straps).sort()).toEqual(parts.map((p) => p.id).sort());
+	});
+	it.each([rack, pile])('starts at zero and climbs', (...list) => {
+		const from = list.map((x) => x.from);
+		expect(from[0]).toBe(0);
+		expect(from).toEqual([...from].sort((a, b) => a - b));
 	});
 });
