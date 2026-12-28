@@ -1,9 +1,5 @@
 /**
- * Every word and claim on the site lives here.
- *
- * `placeholder: true` marks a claim that did not come from the previous site or
- * CV. It is never shown on the page. Confirm it and drop the flag, or delete it.
- * To list them all: grep -n "placeholder: true" src/lib/data/content.ts
+ * The skills, example systems and track record that every flavour shares.
  */
 export type GroupId = 'agents' | 'backend' | 'data' | 'frontend' | 'platform';
 
@@ -11,7 +7,6 @@ export interface Tech {
 	id: string;
 	name: string;
 	group: GroupId;
-	placeholder?: true;
 }
 
 export interface Group {
@@ -57,7 +52,7 @@ export const groups: Group[] = [
 		name: 'Agents and models',
 		color: '#ff5a4a',
 		shell: 'chrysanthemum',
-		note: 'Around these: harness design, context engineering, tool use, sub-agents, retrieval, evals, guardrails and prompt caching.'
+		note: 'Around these: agent harness design, context engineering, tool use, sub-agents, retrieval, evals, guardrails and prompt caching.'
 	},
 	{
 		id: 'backend',
@@ -90,12 +85,12 @@ export const groups: Group[] = [
 ];
 
 export const techs: Tech[] = [
-	{ id: 'claude', name: 'Claude', group: 'agents', placeholder: true },
-	{ id: 'claudecode', name: 'Claude Code', group: 'agents', placeholder: true },
-	{ id: 'codex', name: 'Codex', group: 'agents', placeholder: true },
-	{ id: 'copilot', name: 'GitHub Copilot', group: 'agents', placeholder: true },
+	{ id: 'claude', name: 'Claude', group: 'agents' },
+	{ id: 'claudecode', name: 'Claude Code', group: 'agents' },
+	{ id: 'codex', name: 'Codex', group: 'agents' },
+	{ id: 'copilot', name: 'GitHub Copilot', group: 'agents' },
 	{ id: 'openai', name: 'OpenAI', group: 'agents' },
-	{ id: 'mcp', name: 'Model Context Protocol', group: 'agents', placeholder: true },
+	{ id: 'mcp', name: 'Model Context Protocol', group: 'agents' },
 	{ id: 'langchain', name: 'LangChain', group: 'agents' },
 	{ id: 'langgraph', name: 'LangGraph', group: 'agents' },
 	{ id: 'openspec', name: 'OpenSpec', group: 'agents' },
@@ -195,29 +190,30 @@ export const scenarios: Scenario[] = [
 		id: 'data',
 		problem: 'Our data is stuck in three systems',
 		// Avro is the format of the events on Kafka, not a stop on the way.
-		layers: [['mongodb', 'postgres', 'timescale'], ['kafka'], ['python'], ['mcp'], ['openai'], ['svelte']],
+		layers: [['mongodb', 'postgres', 'timescale'], ['kafka'], ['python'], ['mcp'], ['fastapi', 'openai'], ['svelte']],
 		edges: [
 			['mongodb', 'kafka'],
 			['postgres', 'kafka'],
 			['timescale', 'kafka'],
 			['kafka', 'python'],
 			['python', 'mcp'],
-			['mcp', 'openai'],
-			['openai', 'svelte']
+			['mcp', 'fastapi'],
+			['fastapi', 'openai'],
+			['fastapi', 'svelte']
 		],
 		steps: [
 			{ text: 'Changes stream out of each system, with no big migration.', lights: ['mongodb', 'postgres', 'timescale', 'kafka'] },
 			{ text: 'Shared Avro schemas settle what a customer or an order is.', lights: ['kafka', 'python'] },
 			{ text: 'Tools expose the joined data under existing permissions.', lights: ['python', 'mcp'] },
-			{ text: 'People ask in plain language and see where answers came from.', lights: ['mcp', 'openai', 'svelte'] }
+			{ text: 'People ask in plain language and see where answers came from.', lights: ['mcp', 'fastapi', 'openai', 'svelte'] }
 		]
 	},
 	{
 		id: 'demo',
 		problem: 'Our agent demo never reached production',
-		layers: [['nextjs', 'terraform'], ['fastapi', 'kubernetes'], ['redis', 'langchain'], ['claude', 'otel'], ['prometheus']],
+		layers: [['angular', 'terraform'], ['fastapi', 'kubernetes'], ['redis', 'langchain'], ['claude', 'otel'], ['prometheus']],
 		edges: [
-			['nextjs', 'fastapi'],
+			['angular', 'fastapi'],
 			['fastapi', 'redis'],
 			['fastapi', 'langchain'],
 			['langchain', 'claude'],
@@ -228,7 +224,7 @@ export const scenarios: Scenario[] = [
 		],
 		steps: [
 			{ text: 'Real failures from the demo become the first eval set.', lights: ['claude', 'langchain'] },
-			{ text: 'Limits, retries and a cache go in front of the model.', lights: ['nextjs', 'fastapi', 'redis'] },
+			{ text: 'Limits, retries and a cache go in front of the model.', lights: ['angular', 'fastapi', 'redis'] },
 			{ text: 'Every step is traced, with its cost and latency.', lights: ['langchain', 'otel', 'prometheus'] },
 			{ text: 'It ships to a few users first, then to everyone.', lights: ['terraform', 'kubernetes', 'fastapi'] }
 		]

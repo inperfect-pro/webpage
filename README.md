@@ -26,11 +26,7 @@ npm run build    # what Vercel runs
 
 ## Changing the content
 
-The skills, example systems and track record are in `src/lib/data/content.ts`, and every flavour reads them from there. How a flavour tells the example systems and the harness run is in `src/lib/voices/<id>.ts`. Its own headings and intro are in its page under `src/routes` and in `src/lib/components/<id>`. Entries with `placeholder: true` have not been confirmed yet. The flag isn't shown on the page. List them with:
-
-```sh
-grep -n "placeholder: true" src/lib/data/content.ts
-```
+The skills, example systems and track record are in `src/lib/data/content.ts`, and every flavour reads them from there. How a flavour tells the example systems and the harness run is in `src/lib/voices/<id>.ts`. Its own headings and intro are in its page under `src/routes` and in `src/lib/components/<id>`.
 
 To add a technology, add it to `techs` and give it an icon in `src/lib/data/icons.ts`. Every flavour and the tests pick it up.
 

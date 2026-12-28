@@ -29,11 +29,12 @@ export const payloads: Record<string, Record<string, string>> = {
 		'timescale>kafka': 'change',
 		'kafka>python': 'Avro event',
 		'python>mcp': 'joined rows',
-		'mcp>openai': 'tool result',
-		'openai>svelte': 'answer'
+		'mcp>fastapi': 'tool result',
+		'fastapi>openai': 'prompt',
+		'fastapi>svelte': 'answer'
 	},
 	demo: {
-		'nextjs>fastapi': 'request',
+		'angular>fastapi': 'request',
 		'fastapi>redis': 'cache key',
 		'fastapi>langchain': 'request',
 		'langchain>claude': 'prompt',
