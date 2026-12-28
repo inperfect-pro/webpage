@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest';
+import { groups, scenarios, techs } from '../src/lib/data/content.ts';
+import { icons } from '../src/lib/data/icons.ts';
+import { placeShells, placeSystem } from '../src/lib/fireworks/layout.ts';
+import { parts, run, type PartId } from '../src/lib/harness.ts';
+
+const ids = new Set(techs.map((t) => t.id));
+const boxes = [
+	[280, 420],
+	[390, 560],
+	[700, 540],
+	[1000, 700],
+	[2200, 900]
+].map(([w, h]) => ({ x: 20, y: 30, w, h }));
+
+describe('content', () => {
+	it('has an icon for every technology', () => {
+		expect(techs.filter((t) => !icons[t.id]?.path).map((t) => t.id)).toEqual([]);
+		expect(ids.size).toBe(techs.length);
+	});
+	it.each(scenarios)('$id only uses technologies that are placed', ({ layers, edges, steps }) => {
+		const placed = layers.flat();
+		expect(placed.every((id) => ids.has(id))).toBe(true);
+		expect(edges.flat().every((id) => placed.includes(id))).toBe(true);
+		expect(steps.flatMap((s) => s.lights).every((id) => placed.includes(id))).toBe(true);
+		expect(placed.every((id) => edges.flat().includes(id))).toBe(true);
+	});
+});
+
+describe('layout', () => {
+	it.each(boxes)('keeps shells apart in $w by $h', (box) => {
+		const shells = placeShells(box, groups.map(() => 1));
+		shells.forEach((a, i) => {
+			expect(a.r).toBeGreaterThan(40);
+			shells.slice(0, i).forEach((b) => expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(a.r + b.r - 0.5));
+		});
+	});
+	it.each(boxes)('leaves room for labels in $w by $h', (box) => {
+		for (const s of scenarios) {
+			const { at, r } = placeSystem(box, s.layers);
+			const points = [...at.values()];
+			points.forEach((a, i) => {
+				expect(a.x).toBeGreaterThan(box.x);
+				expect(a.x).toBeLessThan(box.x + box.w);
+				points.slice(0, i).forEach((b) => expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(2 * r));
+			});
+		}
+	});
+});
+
+describe('harness', () => {
+	const all = (v: boolean) => Object.fromEntries(parts.map((p) => [p.id, v])) as Record<PartId, boolean>;
+	it('ships cleanly with every part on', () => expect(run(all(true)).failures).toBe(0));
+	it('fails at every step with every part off', () => expect(run(all(false)).failures).toBe(5));
+	it.each(parts)('fails without $id', ({ id }) => {
+		expect(run({ ...all(true), [id]: false }).failures).toBeGreaterThan(0);
+	});
+});
