@@ -2,9 +2,21 @@
 	import { goto } from '$app/navigation';
 	import Door from '#lib/components/Door.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import Sweep from '#lib/components/Sweep.svelte';
 	import { flavours, profile, type FlavourId } from '#lib/data/content.ts';
 
-	const inside: Record<FlavourId, string> = { medieval: '#f3c66b', cyberpunk: '#ff2a6d', modern: '#1a2f9c' };
+	const inside: Record<FlavourId, string> = {
+		medieval: '#f3c66b',
+		cyberpunk: '#ff2a6d',
+		modern: '#1a2f9c',
+		space: '#0b1026',
+		arcade: '#5c94fc',
+		terminal: '#04140b',
+		noir: '#e8e8e6',
+		steampunk: '#c78a3a',
+		deepsea: '#0e7c93',
+		ink: '#e6e9e6'
+	};
 
 	let entering = $state<FlavourId | null>(null);
 	let origin = $state('50% 50%');
@@ -30,21 +42,25 @@
 		<div class="words">
 			<h1>Choose your flavour</h1>
 			<p class="text-lead">
-				I’m {profile.name}, a forward deployed engineer. The story is the same behind every door. The
-				world isn’t.
+				I’m {profile.name}, a forward deployed engineer. Ten doors, one story. Sweep along
+				and pick the world you want to hear it in.
 			</p>
 		</div>
-		<ul>
-			{#each flavours as flavour (flavour.id)}
-				<li>
-					<a href="/{flavour.id}" onclick={(e) => enter(e, flavour.id)}>
-						<Door id={flavour.id} open={entering === flavour.id} />
-						<span class="name {flavour.id}">{flavour.name}</span>
-						<span class="text">{flavour.text}</span>
-					</a>
-				</li>
-			{/each}
-		</ul>
+		<div class="row">
+			<Sweep label="Doors">
+				<ul>
+					{#each flavours as flavour (flavour.id)}
+						<li>
+							<a href="/{flavour.id}" onclick={(e) => enter(e, flavour.id)}>
+								<Door id={flavour.id} open={entering === flavour.id} />
+								<span class="name {flavour.id}">{flavour.name}</span>
+								<span class="text">{flavour.text}</span>
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</Sweep>
+		</div>
 	</main>
 	{#if entering}<div class="veil" style:background-color={inside[entering]}></div>{/if}
 </div>
@@ -60,13 +76,15 @@
 		background: linear-gradient(#0c0a12, #211c2e);
 	}
 	.scene {
-		--door: min(27vw, 25svh, 19rem);
+		/* As tall as the window allows, and never so wide that no second door peeks in. */
+		--door: clamp(8.5rem, min(52vw, 26svh), 17rem);
+		--gap: clamp(1rem, 3.4vw, 3rem);
 		min-height: 100svh;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-evenly;
 		gap: clamp(1.5rem, 4svh, 3rem);
-		padding: clamp(1.75rem, 5svh, 4rem) var(--spacing-gutter) clamp(1.25rem, 4svh, 3rem);
+		padding: clamp(1.75rem, 5svh, 4rem) 0 clamp(1.25rem, 4svh, 3rem);
 		text-align: center;
 	}
 	.entering {
@@ -76,29 +94,42 @@
 	h1 {
 		font-size: clamp(2rem, 6.6vw, 5rem);
 	}
+	.words {
+		padding-inline: var(--spacing-gutter);
+	}
 	.words p {
 		max-width: 34em;
 		margin: 0.9rem auto 0;
 		line-height: 1.4;
 	}
 	/* The floor starts where the doors stand, wherever that turns out to be. */
-	ul::before {
+	.row {
+		position: relative;
+		width: 100vw;
+		max-width: 100%;
+	}
+	.row::before {
 		content: '';
 		position: absolute;
-		top: calc(var(--door) * 2);
-		left: -50vw;
-		width: 200vw;
+		top: calc(var(--door) * 2 + 1rem);
+		left: 0;
+		width: 100%;
 		height: 100vh;
 		background: linear-gradient(#0c0a12, #17131f);
 	}
-	ul {
+	.row > :global(.sweep) {
 		position: relative;
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: clamp(0.5rem, 3vw, 3rem);
-		width: 100%;
-		max-width: 76rem;
+	}
+	ul {
+		display: flex;
+		gap: var(--gap);
+		width: max-content;
 		margin-inline: auto;
+		padding: 1rem var(--spacing-gutter) 0.5rem;
+	}
+	li {
+		width: calc(var(--door) + 1.5rem);
+		scroll-snap-align: center;
 	}
 	li > a {
 		position: relative;

@@ -50,6 +50,29 @@ export const script: { part: PartId; good: Outcome; kept: string; missing: strin
 const lean = [11, 17, 26, 29, 12];
 const bloated = [88, 93, 97, 98, 91];
 
+/** The words of a run. Each flavour can tell the same run in its own voice. */
+export interface Telling {
+	parts: Record<PartId, { name: string; text: string }>;
+	task: string;
+	/** In the order of `script`: with the part in place, and without it. */
+	steps: [string, string][];
+	clean: string;
+	bare: string;
+	wrong: (count: number) => string;
+}
+
+export const verdictsOf = (t: Telling) => [t.clean, t.bare, ...[1, 2, 3, 4].map(t.wrong)];
+
+/** The run as a flavour tells it, with both versions of each step so the page can keep room. */
+export function tell(t: Telling, on: Record<PartId, boolean>) {
+	const { steps, failures } = run(on);
+	return {
+		failures,
+		steps: steps.map((s, i) => ({ ...s, text: t.steps[i][on[script[i].part] ? 0 : 1], options: t.steps[i] })),
+		verdict: failures === 0 ? t.clean : failures === steps.length ? t.bare : t.wrong(failures)
+	};
+}
+
 const CLEAN = 'The fix ships. The harness caught three problems on the way.';
 const BARE = 'Same model, no harness. Nothing here is safe to ship.';
 const wrong = (n: number) => `Same model, ${n === 1 ? 'one thing goes' : `${n} things go`} wrong.`;

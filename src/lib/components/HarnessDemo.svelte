@@ -2,28 +2,19 @@
 	import { parts, run, script, task, verdicts, type PartId } from '#lib/harness.ts';
 	import Stack from './Stack.svelte';
 
-	/**
-	 * The interactive agent run. Each flavour restyles it through the custom
-	 * properties read in the styles below, and may rename the parts.
-	 */
-	let {
-		on = $bindable({ context: true, permissions: true, verification: true, evals: true }),
-		legend = 'Parts of the harness',
-		names = {}
-	}: { on?: Record<PartId, boolean>; legend?: string; names?: Partial<Record<PartId, string>> } = $props();
-
+	let on = $state<Record<PartId, boolean>>({ context: true, permissions: true, verification: true, evals: true });
 	const result = $derived(run(on));
 	const word = { ok: 'Fine', saved: 'Caught', failed: 'Failed' };
 </script>
 
 <div class="demo">
 	<fieldset>
-		<legend>{legend}</legend>
+		<legend>Parts of the harness</legend>
 		{#each parts as part (part.id)}
 			<label>
 				<input type="checkbox" role="switch" bind:checked={on[part.id]} />
 				<span class="track" aria-hidden="true"></span>
-				<span><strong>{names[part.id] ?? part.name}</strong><br />{part.text}</span>
+				<span><strong>{part.name}</strong><br />{part.text}</span>
 			</label>
 		{/each}
 	</fieldset>
@@ -81,9 +72,9 @@
 		width: 3.4rem;
 		height: 1.9rem;
 		margin-top: 0.1rem;
-		border-radius: var(--demo-round, 99px);
-		background: var(--demo-off, #fff);
-		box-shadow: inset 0 0 0 2px var(--demo-knob, var(--color-deep));
+		border-radius: 99px;
+		background: #fff;
+		box-shadow: inset 0 0 0 2px var(--color-deep);
 		transition: background-color 0.2s;
 	}
 	.track::after {
@@ -92,18 +83,18 @@
 		width: 1.2rem;
 		height: 1.2rem;
 		margin: 0.35rem;
-		border-radius: var(--demo-round, 50%);
-		background: var(--demo-knob, var(--color-deep));
+		border-radius: 50%;
+		background: var(--color-deep);
 		transition:
 			transform 0.2s,
 			background-color 0.2s;
 	}
 	input:checked + .track {
-		background: var(--demo-on, var(--color-dusk));
+		background: var(--color-dusk);
 	}
 	input:checked + .track::after {
 		transform: translateX(1.5rem);
-		background: var(--demo-knob-on, #fff);
+		background: #fff;
 	}
 	input:focus-visible + .track {
 		outline: 3px solid currentColor;
@@ -113,8 +104,7 @@
 		flex: 1.7 1 26rem;
 		min-width: min(100%, 15rem);
 		padding: clamp(1.25rem, 3vw, 2.5rem);
-		background: var(--demo-panel, #fff);
-		color: var(--demo-ink, inherit);
+		background: #fff;
 	}
 	ol {
 		margin-top: 1.5rem;
@@ -140,15 +130,14 @@
 		padding: 0.15rem 0;
 		text-align: center;
 		font-weight: 700;
-		color: var(--demo-mark-ink, inherit);
-		background: var(--demo-quiet, var(--color-sky));
+		background: var(--color-sky);
 		transition: background-color 0.2s;
 	}
 	.saved .mark {
-		background: var(--demo-good, var(--color-barium));
+		background: var(--color-barium);
 	}
 	.failed .mark {
-		background: var(--demo-bad, var(--color-strontium));
+		background: var(--color-strontium);
 	}
 	.meter {
 		display: flex;
@@ -163,24 +152,24 @@
 		flex: 1;
 		min-width: 3rem;
 		height: 0.6rem;
-		background: var(--demo-quiet, var(--color-sky));
+		background: var(--color-sky);
 		overflow: hidden;
 	}
 	.bar span {
 		display: block;
 		height: 100%;
-		background: var(--demo-on, var(--color-dusk));
+		background: var(--color-dusk);
 		transform-origin: left;
 		transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 	}
 	.verdict {
 		margin-block: 1.25rem 0.5rem;
 		padding-left: 1rem;
-		border-left: 6px solid var(--demo-good, var(--color-barium));
+		border-left: 6px solid var(--color-barium);
 		font-weight: 700;
 		line-height: 1.35;
 	}
 	.bad .verdict {
-		border-color: var(--demo-bad, var(--color-strontium));
+		border-color: var(--color-strontium);
 	}
 </style>

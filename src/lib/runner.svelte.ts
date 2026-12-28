@@ -1,4 +1,5 @@
 import type { Scenario } from './data/content.ts';
+import { voiced, type Voice } from './voice.ts';
 
 const STEP_MS = 2800;
 
@@ -58,12 +59,58 @@ export class Runner {
 	}
 }
 
-export const intro = (s: Scenario) => `${s.problem}? Here’s one way in.`;
-export const outro = 'And it’s live. This is an example design, not a client’s system.';
+/** What the caption says before the first step and after the last. */
+export interface Frame {
+	intro: (problem: string) => string;
+	outro: string;
+}
+
+const plain: Frame = {
+	intro: (problem) => `${problem}? Here’s one way in.`,
+	outro: 'And it’s live. This is an example design, not a client’s system.'
+};
 
 /** Every line the caption can show, so the page can keep room for the longest. */
-export const captions = (all: Scenario[]) => [...all.flatMap((s) => [intro(s), ...s.steps.map((x) => x.text)]), outro];
+export const captions = (all: Scenario[], f = plain) => [
+	...all.flatMap((s) => [f.intro(s.problem), ...s.steps.map((x) => x.text)]),
+	f.outro
+];
 
-export function caption(s: Scenario, reached: number) {
-	return reached < 0 ? intro(s) : (s.steps[reached]?.text ?? outro);
+export function caption(s: Scenario, reached: number, f = plain) {
+	return reached < 0 ? f.intro(s.problem) : (s.steps[reached]?.text ?? f.outro);
+}
+
+/** What a themed page needs to tell the scenarios: the list, the one being told, and its caption. */
+export class Desk {
+	readonly jobs: Scenario[];
+	/** Every caption there can be, so the page can keep room for the longest. */
+	readonly lines: string[];
+	private runner = new Runner();
+
+	constructor(private voice: Voice) {
+		this.jobs = voiced(voice);
+		this.lines = captions(this.jobs, voice.frame);
+	}
+
+	/** The first job is on show until someone picks one. */
+	get job() {
+		return this.runner.active ?? this.jobs[0];
+	}
+	/** Null until someone picks a job, which draws the whole system at work. */
+	get reached() {
+		return this.runner.active ? this.runner.reached : null;
+	}
+	get line() {
+		return caption(this.job, this.runner.reached, this.voice.frame);
+	}
+	pick(job: Scenario) {
+		this.runner.play(job, matchMedia('(prefers-reduced-motion: reduce)').matches);
+	}
+	revisit(step: number) {
+		this.runner.active ??= this.jobs[0];
+		this.runner.revisit(step);
+	}
+	stop() {
+		this.runner.stop();
+	}
 }

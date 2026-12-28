@@ -1,23 +1,27 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import HarnessDemo from '#lib/components/HarnessDemo.svelte';
-	import ScenarioBoard from '#lib/components/ScenarioBoard.svelte';
+	import Console from '#lib/components/cyberpunk/Console.svelte';
+	import Deck from '#lib/components/cyberpunk/Deck.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { groups, profile, record, techs } from '#lib/data/content.ts';
-	import { icons } from '#lib/data/icons.ts';
+	import Stack from '#lib/components/Stack.svelte';
+	import Steps from '#lib/components/Steps.svelte';
+	import Sweep from '#lib/components/Sweep.svelte';
+	import SystemScene from '#lib/components/SystemScene.svelte';
+	import { profile, record, techs } from '#lib/data/content.ts';
 	import photo from '#lib/jaro.webp';
+	import { Desk } from '#lib/runner.svelte.ts';
+	import { Block } from '#lib/themes/block.ts';
+	import { voice } from '#lib/voices/cyberpunk.ts';
 	import type { City } from '#lib/themes/city.ts';
 
 	let hero: HTMLElement;
 	let view: HTMLCanvasElement;
-	let board: HTMLElement;
 	let city: City | undefined;
 	let running = $state(false);
 	let paused = $state(false);
-	let lit = $state(false);
 
-	let guards = $state({ context: true, permissions: true, verification: true, evals: true });
-	const breached = $derived(Object.values(guards).filter((on) => !on).length);
+	let breached = $state(0);
+	const desk = new Desk(voice);
 	const ticker = techs.map((t) => t.name);
 
 	onMount(() => {
@@ -57,11 +61,6 @@
 				c.destroy();
 			});
 		})();
-
-		// The signs strike up when they come into view.
-		const signs = new IntersectionObserver(([e]) => e.isIntersecting && (lit = true), { rootMargin: '-15% 0px' });
-		signs.observe(board);
-		cleanup.push(() => signs.disconnect());
 
 		return () => {
 			gone = true;
@@ -126,83 +125,78 @@
 
 	<main id="main" tabindex="-1">
 		<section id="jobs">
-			<div class="inner">
-				<h2>Take a job</h2>
-				<p class="text-lead">Four calls that keep coming in. Pick one and watch the system wire itself up.</p>
-				<ScenarioBoard links="circuit" hint="This is the wiring for piled-up support tickets. Pick any job to trace it." />
+			<h2>Four calls on hold</h2>
+			<div class="calls">
+				{#each desk.jobs as job (job.id)}
+					<button type="button" aria-pressed={desk.job === job} onclick={() => desk.pick(job)}>
+						<svg viewBox="0 0 24 24" aria-hidden="true"
+							><path
+								d="M5 3L9 3L11 8L8.5 10Q10.5 14 14 15.5L16 13L21 15V19Q21 21 19 21Q3 20 3 5Q3 3 5 3Z"
+							/></svg
+						>{job.problem}
+					</button>
+				{/each}
+			</div>
+			<div class="block"><SystemScene stage={Block} font="600 16px Tektur" {desk} /></div>
+			<div class="subtitle">
+				<Steps {desk} />
+				<div class="line" aria-live="polite"><Stack options={desk.lines} value={desk.line} /></div>
 			</div>
 		</section>
 
 		<section id="harness" class={['guard', { breached: breached > 0 }]} style:--breach={breached}>
 			<div class="inner">
-				<h2>Cut the harness and see what gets out</h2>
+				<h2>Kill the harness. See what gets out.</h2>
 				<p class="text-lead">
 					The harness is everything around a model that decides what it sees, what it may do, and how
-					anyone finds out it was wrong. Flip a breaker and run the same agent without it.
+					anyone finds out it was wrong. Throw a breaker and run the same agent without it.
 				</p>
 				{#key breached}
 					<div class="siren" aria-hidden="true"></div>
 				{/key}
-				<HarnessDemo bind:on={guards} legend="Breakers" />
+				<Console bind:breached />
 			</div>
 		</section>
 
-		<section id="stack" bind:this={board} class={{ lit }}>
+		<section id="stack">
 			<div class="inner">
-				<h2>Everything I’m wired for</h2>
-				{#each groups as group, g (group.id)}
-					<div class="block" style:--c={group.color} style:--g={g}>
-						<div class="about">
-							<h3>{group.name}</h3>
-							<p>{group.note}</p>
-						</div>
-						<ul>
-							{#each techs.filter((t) => t.group === group.id) as tech, i (tech.id)}
-								<li style:--i={i}>
-									<svg viewBox="0 0 {icons[tech.id].size} {icons[tech.id].size}" aria-hidden="true"
-										><path d={icons[tech.id].path} /></svg
-									>{tech.name}
-								</li>
-							{/each}
-						</ul>
-					</div>
-				{/each}
+				<h2>My deck, fully loaded</h2>
+				<Deck />
 			</div>
 		</section>
 
 		<section id="record" class="yellow">
-			<div class="inner">
-				<h2>Jobs I’ve closed</h2>
+			<h2>Stops on the line so far</h2>
+			<Sweep label="Track record, latest first">
 				<ol>
 					{#each record as job (job.place)}
 						<li>
 							<p class="years">{job.years}</p>
-							<div>
-								<h3>{job.place}</h3>
-								<p>{job.role}</p>
-							</div>
-							<p class="what">{job.text}</p>
+							<span class="stop" aria-hidden="true"></span>
+							<h3>{job.place}</h3>
+							<p class="role">{job.role}</p>
+							<p>{job.text}</p>
 						</li>
 					{/each}
 				</ol>
-			</div>
+			</Sweep>
 		</section>
 
 		<section id="contact">
-			<div class="inner call">
-				<div class="holo"><img src={photo} alt={profile.name} width="900" height="900" loading="lazy" /></div>
-				<div class="words">
-					<h2>Open a channel</h2>
+			<div class="call">
+				<img src={photo} alt={profile.name} width="900" height="900" loading="lazy" />
+				<div class="hud">
+					<h2>Jaro is calling</h2>
 					<p class="text-lead">
-						I’m Jarosław, or Jaro. I started in Java more than ten years ago, and have since built
-						production systems for banks, startups and most sizes in between.
+						Jarosław, if you want it in full. I started in Java more than ten years ago, and have since
+						built production systems for banks, startups and most sizes in between.
 					</p>
 					<p>
 						I keep my own firmware current too. My <a href={profile.links.Udemy}>Udemy profile</a> shows
 						what I’m studying.
 					</p>
 					<p class="actions">
-						<a class="primary" href={profile.links.LinkedIn}>Message me on LinkedIn</a>
+						<a class="primary" href={profile.links.LinkedIn}>Pick up on LinkedIn</a>
 						<a href={profile.links.GitHub}>GitHub</a>
 						<a href={profile.links.Facebook}>Facebook</a>
 					</p>
@@ -225,37 +219,6 @@
 		--cut: polygon(0 0, calc(100% - 1.4rem) 0, 100% 1.4rem, 100% 100%, 1.4rem 100%, 0 calc(100% - 1.4rem));
 		font-family: 'Saira', system-ui, sans-serif;
 		color: #eee9ff;
-
-		--demo-panel: #0f0620;
-		--demo-ink: #eee9ff;
-		--demo-off: #3a0d24;
-		--demo-on: var(--cyan);
-		--demo-knob: var(--pink);
-		--demo-knob-on: #0f0620;
-		--demo-round: 0;
-		--demo-quiet: #3b2670;
-		--demo-good: var(--yellow);
-		--demo-bad: var(--pink);
-
-		--board-font: 600 1.1em/1.25 'Tektur', sans-serif;
-		--board-ink: var(--cyan);
-		--board-button: #24124a;
-		--board-hover: #35206a;
-		--board-active: var(--yellow);
-		--board-active-ink: #160a2b;
-		--board-border: 0;
-		--board-clip: polygon(0 0, calc(100% - 0.9rem) 0, 100% 0.9rem, 100% 100%, 0 100%);
-		--sheet: linear-gradient(rgb(25 227 255 / 0.07) 1px, transparent 1px) 0 0 / 2rem 2rem,
-			linear-gradient(90deg, rgb(25 227 255 / 0.07) 1px, transparent 1px) 0 0 / 2rem 2rem, #0f0620;
-		--sheet-solid: #0f0620;
-		--sheet-ink: #eee9ff;
-		--sheet-border: 0;
-		--sheet-clip: var(--cut);
-		--link: #7a5bd6;
-		--pulse: var(--yellow);
-		--step: var(--yellow);
-		--badge-ink: #0f0620;
-		--badge-clip: polygon(26% 0, 100% 0, 100% 74%, 74% 100%, 0 100%, 0 26%);
 	}
 	h1,
 	h2,
@@ -440,11 +403,100 @@
 		margin-top: 1rem;
 		max-width: 38em;
 	}
+	/* The jobs: the city block fills the window, with calls above and subtitles below. */
+	#jobs {
+		padding-inline: 0;
+		padding-bottom: 0;
+		background: radial-gradient(circle at 50% 60%, #3d1470, #160a2b 65%);
+	}
 	#jobs h2 {
+		padding-inline: var(--spacing-gutter);
 		color: var(--cyan);
 	}
-	.inner > :global(.board) {
-		margin-top: clamp(2rem, 4vw, 3.5rem);
+	.calls {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+		gap: 0.6rem;
+		padding: 1.75rem var(--spacing-gutter) 0;
+	}
+	.calls button {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+		padding: 0.9rem 1.1rem;
+		text-align: left;
+		font-family: 'Tektur', sans-serif;
+		font-weight: 600;
+		line-height: 1.25;
+		background: #35206a;
+		clip-path: polygon(0 0, calc(100% - 0.9rem) 0, 100% 0.9rem, 100% 100%, 0 100%);
+	}
+	.calls svg {
+		flex: none;
+		width: 1.5rem;
+		fill: var(--cyan);
+		animation: ring 2.4s infinite;
+	}
+	.calls button:not([aria-pressed='true']):hover {
+		background: #4b2f91;
+	}
+	.calls [aria-pressed='true'] {
+		color: var(--night);
+		background: var(--yellow);
+	}
+	.calls [aria-pressed='true'] svg {
+		fill: var(--night);
+		animation: none;
+	}
+	@keyframes ring {
+		0%,
+		24%,
+		100% {
+			transform: none;
+		}
+		4%,
+		12%,
+		20% {
+			transform: rotate(-16deg);
+		}
+		8%,
+		16% {
+			transform: rotate(16deg);
+		}
+	}
+	.block {
+		height: clamp(20rem, 56vw, 46rem);
+	}
+	.subtitle {
+		position: relative;
+		display: grid;
+		justify-items: center;
+		gap: 0.9rem;
+		padding: 1.3rem var(--spacing-gutter) 2.2rem;
+		text-align: center;
+		background: #0f0620;
+	}
+	.line {
+		max-width: 40em;
+		font-size: var(--text-lead);
+		font-weight: 500;
+		line-height: 1.35;
+		color: var(--yellow);
+	}
+	.subtitle :global(.steps button) {
+		width: 3.2rem;
+		height: 2.2rem;
+		font-family: 'Tektur', sans-serif;
+		font-weight: 700;
+		background: #35206a;
+		transform: skewX(-14deg);
+	}
+	.subtitle :global(.steps .done) {
+		background: var(--cyan);
+		color: var(--night);
+	}
+	.subtitle :global(.steps [aria-current]) {
+		background: var(--yellow);
 	}
 
 	/* The harness: calm while every breaker is on, alarmed in proportion once any is off. */
@@ -507,168 +559,131 @@
 			opacity: 0;
 		}
 	}
-	.guard :global(.run) {
-		clip-path: var(--cut);
-	}
-	.guard :global(.mark) {
-		color: #0f0620;
-	}
-	.guard :global(.ok .mark) {
-		color: #eee9ff;
-	}
-
-	/* The stack: neon signs that strike up one after another. */
 	#stack h2 {
 		color: var(--pink);
 	}
-	.block {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1.25rem 3.5rem;
-		margin-top: clamp(2.5rem, 5vw, 4rem);
-	}
-	.about {
-		flex: 1 1 17rem;
-	}
-	.about h3 {
-		color: var(--c);
-	}
-	.about p {
-		margin-top: 0.4rem;
-	}
-	.block ul {
-		flex: 2.8 1 27rem;
-		min-width: min(100%, 15rem);
-		display: flex;
-		flex-wrap: wrap;
-		align-content: flex-start;
-		gap: 0.9rem;
-	}
-	.block li {
-		position: relative;
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-		padding: 0.6rem 1.05rem;
-		font-family: 'Tektur', sans-serif;
-		font-weight: 600;
-		font-size: clamp(1.15rem, 0.95rem + 0.8vw, 1.6rem);
-		line-height: 1.2;
-		color: #fff;
-		border: 2px solid var(--c);
-		box-shadow:
-			0 0 1.1rem -0.2rem var(--c),
-			inset 0 0 1.1rem -0.4rem var(--c);
-		text-shadow: 0 0 0.7em var(--c);
-	}
-	.block svg {
-		flex: none;
-		width: 1.25em;
-		height: 1.25em;
-		fill: var(--c);
-	}
-	.lit li {
-		animation: strike 0.7s calc(var(--g) * 0.32s + var(--i) * 0.07s) steps(1) backwards;
-	}
-	.block li:hover {
-		background: var(--c);
-		color: var(--night);
-		text-shadow: none;
-	}
-	.block li:hover svg {
-		fill: var(--night);
-	}
-	@keyframes strike {
-		0%,
-		30%,
-		55% {
-			opacity: 0.12;
-		}
-		20%,
-		45%,
-		100% {
-			opacity: 1;
-		}
-	}
 
+	/* The track record: a line with stops, longer than most windows. */
 	.yellow {
+		padding-inline: 0;
 		background: var(--yellow);
 		color: var(--night);
 	}
+	.yellow h2 {
+		padding-inline: var(--spacing-gutter);
+	}
 	ol {
-		margin-top: clamp(2rem, 4vw, 3.5rem);
-	}
-	.yellow li {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem 2.5rem;
-		padding: 1.4rem 1rem;
-		margin-inline: -1rem;
-		border-top: 4px solid var(--night);
-		background: linear-gradient(var(--night), var(--night)) no-repeat 0 0 / 0 100%;
-		transition:
-			background-size 0.35s cubic-bezier(0.7, 0, 0.2, 1),
-			color 0.2s 0.05s;
+		width: max-content;
+		min-width: 100%;
+		padding: 2.5rem var(--spacing-gutter) 1.5rem;
 	}
-	.yellow li:hover {
-		background-size: 100% 100%;
-		color: var(--yellow);
+	ol li {
+		flex: 1 0 min(19rem, 78vw);
+		width: min(19rem, 78vw);
+		padding-right: 2rem;
+		scroll-snap-align: start;
 	}
 	.years {
-		flex: 0 1 9rem;
+		font-family: 'Tektur', sans-serif;
+		font-weight: 700;
 		font-variant-numeric: tabular-nums;
 	}
-	.yellow li div {
-		flex: 1 1 15rem;
+	.stop {
+		position: relative;
+		display: block;
+		height: 2.4rem;
+		margin: 0.7rem -2rem 1rem 0;
+		background: linear-gradient(var(--night), var(--night)) no-repeat 0 50% / 100% 0.7rem;
 	}
-	.what {
-		flex: 2 1 24rem;
-		min-width: min(100%, 15rem);
+	.stop::before {
+		content: '';
+		position: absolute;
+		width: 2.4rem;
+		height: 2.4rem;
+		border: 0.55rem solid var(--night);
+		border-radius: 50%;
+		background: var(--yellow);
+	}
+	li:first-child .stop::before {
+		background: var(--pink);
+	}
+	/* A train runs the line, one carriage of light per stretch. */
+	.stop::after {
+		content: '';
+		position: absolute;
+		top: calc(50% - 0.12rem);
+		left: 2.4rem;
+		right: 0;
+		height: 0.24rem;
+		background: linear-gradient(90deg, transparent 40%, var(--cyan) 60% 80%, transparent 80%) 0 0 / 200% 100%;
+		animation: train 2.6s linear infinite;
+	}
+	@keyframes train {
+		from {
+			background-position-x: 0;
+		}
+		to {
+			background-position-x: 200%;
+		}
+	}
+	.role {
+		margin-block: 0.15rem 0.5rem;
+		font-weight: 600;
 	}
 
+	/* Contact: a video call. The picture is the panel, and the words are its overlay. */
+	#contact {
+		padding: 0;
+	}
 	.call {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 2.5rem clamp(2rem, 6vw, 6rem);
-	}
-	.holo {
 		position: relative;
-		flex: 0 1 24rem;
-		min-width: min(100%, 13rem);
-		clip-path: var(--cut);
-		background: var(--cyan);
+		display: grid;
+		align-items: end;
+		overflow: clip;
+		background: #0d5c78;
 	}
-	img {
-		display: block;
-		width: 100%;
-		height: auto;
+	.call > * {
+		grid-area: 1 / 1;
 	}
-	.holo::after {
+	.call::after {
 		content: '';
 		position: absolute;
 		inset: -100% 0 0;
+		pointer-events: none;
 		background:
-			linear-gradient(transparent 45%, rgb(25 227 255 / 0.4) 50%, transparent 50.5%),
+			linear-gradient(transparent 45%, rgb(25 227 255 / 0.25) 50%, transparent 50.5%),
 			repeating-linear-gradient(rgb(15 6 32 / 0.26) 0 2px, transparent 2px 5px);
-		animation: scan 5s linear infinite;
+		animation: scan 7s linear infinite;
 	}
 	@keyframes scan {
 		to {
 			transform: translateY(50%);
 		}
 	}
-	.words {
-		flex: 1 1 26rem;
-		min-width: min(100%, 15rem);
+	img {
+		align-self: start;
+		justify-self: end;
+		width: min(100%, 46rem);
+		height: auto;
 	}
-	.words h2 {
+	.hud {
+		position: relative;
+		z-index: 1;
+		max-width: 38rem;
+		/* Low enough to leave the face clear when the window is narrow. */
+		margin: min(72vw, 9rem) var(--spacing-gutter) clamp(1.5rem, 5vw, 4rem);
+		padding: clamp(1.4rem, 3vw, 2.4rem);
+		background: rgb(15 6 32 / 0.9);
+		clip-path: var(--cut);
+	}
+	.hud h2 {
 		color: var(--yellow);
 	}
-	.words p {
-		margin-top: 1.1rem;
+	.hud p {
+		margin-top: 1rem;
 	}
-	.words a {
+	.hud a {
 		text-decoration: underline;
 		text-underline-offset: 0.25em;
 	}
@@ -678,7 +693,7 @@
 		align-items: center;
 		gap: 0.9rem 1.75rem;
 	}
-	.words .primary {
+	.hud .primary {
 		padding: 0.75rem 1.5rem;
 		background: var(--yellow);
 		color: var(--night);
@@ -686,7 +701,7 @@
 		text-decoration: none;
 		clip-path: polygon(0 0, calc(100% - 0.8rem) 0, 100% 0.8rem, 100% 100%, 0.8rem 100%, 0 calc(100% - 0.8rem));
 	}
-	.words .primary:hover {
+	.hud .primary:hover {
 		background: var(--cyan);
 	}
 	@media (prefers-reduced-motion: reduce) {
@@ -694,8 +709,9 @@
 		.tape div,
 		.breached::before,
 		.breached .siren,
-		.lit li,
-		.holo::after {
+		.calls svg,
+		.stop::after,
+		.call::after {
 			animation: none;
 		}
 	}

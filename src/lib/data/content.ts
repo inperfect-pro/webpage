@@ -39,7 +39,14 @@ export const profile = {
 export const flavours = [
 	{ id: 'medieval', name: 'Medieval', text: 'Stone, steel and a knight with a grudge against bad quality.' },
 	{ id: 'cyberpunk', name: 'Cyberpunk', text: 'A night flight through a neon city that runs on agents.' },
-	{ id: 'modern', name: 'Modern', text: 'Flat colour, big type and a sky full of fireworks.' }
+	{ id: 'modern', name: 'Modern', text: 'Flat colour, big type and a sky full of fireworks.' },
+	{ id: 'space', name: 'Space', text: 'Mission control, distress calls and a star map of everything I know.' },
+	{ id: 'arcade', name: '8-bit arcade', text: 'Jump the bugs, grab the power-ups, beat Legacy Code.' },
+	{ id: 'terminal', name: 'Terminal', text: 'A blinking cursor. Type something, and it answers.' },
+	{ id: 'noir', name: 'Film noir', text: 'Rain, red string and four cases nobody else would take.' },
+	{ id: 'steampunk', name: 'Steampunk', text: 'Pull a lever and the machine puts itself together.' },
+	{ id: 'deepsea', name: 'Deep sea', text: 'Scroll to dive. Things start to glow further down.' },
+	{ id: 'ink', name: 'Ink painting', text: 'A quiet scroll that paints itself as you move.' }
 ] as const;
 
 export type FlavourId = (typeof flavours)[number]['id'];
