@@ -1,17 +1,41 @@
 {
-  "name": "bs5-simple-starter",
-  "version": "1.0.0",
-  "description": "Profile page using Bootstrap 5",
-  "main": "index.js",
-  "scripts": {
-    "sass:build": "sass --no-source-map scss:css",
-    "sass:watch": "sass --no-source-map --watch scss:css"
+  "name": "inperfect-pro",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
   },
-  "author": "Jaroslaw Krzeminski",
-  "license": "MIT",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run"
+  },
   "devDependencies": {
-    "@fortawesome/fontawesome-free": "^6.4.0",
-    "bootstrap": "^5.2.3",
-    "sass": "^1.62.0"
+    "@sveltejs/adapter-vercel": "^7.0.5",
+    "@sveltejs/kit": "^3.7.0",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/three": "^0.188.0",
+    "simple-icons": "^16.42.0",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "overrides": {
+    "tar": "^8.2.3"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
   }
 }

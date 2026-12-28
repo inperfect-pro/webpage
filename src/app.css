@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import './lib/fonts/fonts.css';
+
+/*
+ * There are no breakpoints here, on purpose. Layouts wrap when their content
+ * runs out of room, and type scales with the space it sits in. Clearing the
+ * breakpoint scale makes `sm:`, `md:` and the rest unavailable.
+ */
+@theme {
+	--breakpoint-*: initial;
+	--color-*: initial;
+	--color-dusk: #1a2f9c;
+	--color-deep: #0b1650;
+	--color-sky: #dcebfa;
+	--color-white: #fff;
+	--color-strontium: #ff5a4a;
+	--color-sodium: #ffc93c;
+	--color-barium: #4fd09a;
+	--color-copper: #8cc4ff;
+	--color-potassium: #d3adff;
+	--font-sans: 'Instrument Sans', system-ui, sans-serif;
+	--font-display: 'Dela Gothic One', 'Instrument Sans', sans-serif;
+	--text-body: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+	--text-lead: clamp(1.2rem, 1.05rem + 0.7vw, 1.6rem);
+	--text-title: clamp(1.9rem, 1.2rem + 3.2vw, 4rem);
+	--spacing-gutter: clamp(1.25rem, 5vw, 5rem);
+	--spacing-section: clamp(4rem, 10vw, 9rem);
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		-webkit-text-size-adjust: 100%;
+	}
+	body {
+		@apply font-sans text-body text-deep;
+		line-height: 1.55;
+	}
+	h1,
+	h2 {
+		@apply font-display;
+		font-weight: 400;
+		line-height: 1.08;
+		letter-spacing: -0.015em;
+		text-wrap: balance;
+	}
+	p,
+	li {
+		text-wrap: pretty;
+	}
+	button {
+		cursor: pointer;
+	}
+	:focus-visible {
+		outline: 3px solid currentColor;
+		outline-offset: 3px;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		*,
+		*::before,
+		*::after {
+			transition: none !important;
+			animation-duration: 0.01ms !important;
+		}
+	}
+}
