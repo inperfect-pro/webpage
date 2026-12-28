@@ -3,10 +3,17 @@
 	import * as medieval from './doors/medieval.svelte';
 	import * as cyberpunk from './doors/cyberpunk.svelte';
 	import * as modern from './doors/modern.svelte';
+	import * as space from './doors/space.svelte';
+	import * as arcade from './doors/arcade.svelte';
+	import * as terminal from './doors/terminal.svelte';
+	import * as noir from './doors/noir.svelte';
+	import * as steampunk from './doors/steampunk.svelte';
+	import * as deepsea from './doors/deepsea.svelte';
+	import * as ink from './doors/ink.svelte';
 
 	/** One door, its frame, and a glimpse of the world behind it. `doors/<id>.svelte` draws them. */
 	let { id, open = false }: { id: FlavourId; open?: boolean } = $props();
-	const all = { medieval, cyberpunk, modern, space: modern, arcade: modern, terminal: modern, noir: modern, steampunk: modern, deepsea: modern, ink: modern };
+	const all = { medieval, cyberpunk, modern, space, arcade, terminal, noir, steampunk, deepsea, ink };
 	const { default: Art, door } = $derived(all[id]);
 </script>
 

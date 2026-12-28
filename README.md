@@ -4,10 +4,17 @@ Personal site of Jarosław Krzemiński, forward deployed engineer. SvelteKit, Sv
 
 | Page | What it is |
 | --- | --- |
-| `/` | The entrance: three doors, one for each flavour |
-| `/medieval` | A knight who fights Bad Quality (`src/lib/themes/quest.ts`) |
-| `/cyberpunk` | A flight through a neon city (`src/lib/themes/city.ts`, loaded only on this page) |
+| `/` | The entrance: a row of ten doors that can be swept sideways |
+| `/medieval` | A knight who fights Bad Quality, and a map with wagons of data |
+| `/cyberpunk` | A flight through a neon city (three.js, loaded only on this page) |
 | `/modern` | Fireworks (`src/lib/fireworks`) |
+| `/space` | Mission control, with a launch |
+| `/arcade` | A side-scroller that can be played |
+| `/terminal` | One long terminal session with a scripted agent (`terminal-agent.ts`, no model is called) |
+| `/noir` | A detective's office and red string |
+| `/steampunk` | An engine room with a working gear train |
+| `/deepsea` | One continuous dive, driven by scroll |
+| `/ink` | An ink painting that paints itself |
 
 ```sh
 npm install
@@ -19,13 +26,20 @@ npm run build    # what Vercel runs
 
 ## Changing the content
 
-The skills, example systems and track record are in `src/lib/data/content.ts`, and all three flavours read them from there. Each flavour's own headings and intro are in its page under `src/routes`. Entries with `placeholder: true` have not been confirmed yet. The flag isn't shown on the page. List them with:
+The skills, example systems and track record are in `src/lib/data/content.ts`, and every flavour reads them from there. How a flavour tells the example systems and the harness run is in `src/lib/voices/<id>.ts`. Its own headings and intro are in its page under `src/routes` and in `src/lib/components/<id>`. Entries with `placeholder: true` have not been confirmed yet. The flag isn't shown on the page. List them with:
 
 ```sh
 grep -n "placeholder: true" src/lib/data/content.ts
 ```
 
 To add a technology, add it to `techs` and give it an icon in `src/lib/data/icons.ts`. Every flavour and the tests pick it up.
+
+## Adding a flavour
+
+1. Add it to `flavours` in `content.ts`, and its light to `inside` in `src/routes/+page.svelte`.
+2. Write its voice in `src/lib/voices/<id>.ts`.
+3. Draw its door in `src/lib/components/doors/<id>.svelte` and list it in `Door.svelte`.
+4. Build its page in `src/routes/<id>`. `Desk` runs the example systems, `Trial` runs the harness, and `MapStage` is a base for drawing data on the move.
 
 ## Layout
 

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { groups, scenarios, techs } from '../src/lib/data/content.ts';
+import { flavours, groups, record, scenarios, techs } from '../src/lib/data/content.ts';
 import { icons } from '../src/lib/data/icons.ts';
 import { placeShells, placeSystem } from '../src/lib/fireworks/layout.ts';
-import { parts, run, verdicts, type PartId } from '../src/lib/harness.ts';
+import { parts, run, script, verdicts, type PartId } from '../src/lib/harness.ts';
+import { voiced, type Voice } from '../src/lib/voice.ts';
 
 const ids = new Set(techs.map((t) => t.id));
 const boxes = [
@@ -60,5 +61,21 @@ describe('harness', () => {
 	});
 	it.each(parts)('fails without $id', ({ id }) => {
 		expect(run({ ...all(true), [id]: false }).failures).toBeGreaterThan(0);
+	});
+});
+
+const voices = import.meta.glob<Voice>('../src/lib/voices/*.ts', { eager: true, import: 'voice' });
+
+describe('voices', () => {
+	it('gives every flavour but the plain one a voice', () => {
+		const told = Object.keys(voices).map((p) => p.match(/(\w+)\.ts$/)![1]);
+		expect(told.sort()).toEqual(flavours.map((f) => f.id).filter((id) => id !== 'modern').sort());
+	});
+	it.each(Object.entries(voices))('%s tells every job and every step', (_, voice) => {
+		for (const job of voiced(voice)) {
+			expect(job.problem).toBeTruthy();
+			expect(job.steps.every((s) => s.text)).toBe(true);
+		}
+		expect(voice.harness.steps).toHaveLength(script.length);
 	});
 });

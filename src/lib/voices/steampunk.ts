@@ -39,7 +39,7 @@ export const voice: Voice = {
 		parts: {
 			context: { name: 'Feed valve', text: 'Context management. Lets in only the fuel this job needs.' },
 			permissions: { name: 'Safety valve', text: 'Permissions. Stops the works before anything that can’t be undone.' },
-			verification: { name: 'Test cock', text: 'Verification. Checks the true level, whatever the dial claims.' },
+			verification: { name: 'Water glass', text: 'Verification. Checks the true level, whatever the dial claims.' },
 			evals: { name: 'Proving bench', text: 'Evals. A new engine repeats the old trials before it goes into service.' }
 		},
 		task: 'The till charges twice. Repair it, and leave the public couplings (the API) as they are.',

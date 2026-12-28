@@ -77,7 +77,7 @@
 	}
 	.scene {
 		/* As tall as the window allows, and never so wide that no second door peeks in. */
-		--door: clamp(8.5rem, min(52vw, 26svh), 17rem);
+		--door: clamp(8.5rem, min(52vw, 22svh), 17rem);
 		--gap: clamp(1rem, 3.4vw, 3rem);
 		min-height: 100svh;
 		display: flex;
@@ -164,6 +164,39 @@
 	}
 	.name.modern {
 		font-family: var(--font-display);
+	}
+	.name.space {
+		font-family: 'Michroma', sans-serif;
+		font-size: clamp(1rem, 2.6vw, 1.7rem);
+		line-height: 1.5;
+	}
+	.name.arcade {
+		font-family: 'Press Start 2P', monospace;
+		font-size: clamp(0.85rem, 1.8vw, 1.15rem);
+		line-height: 2;
+	}
+	.name.terminal {
+		font-family: 'VT323', monospace;
+		font-size: clamp(1.8rem, 4vw, 2.8rem);
+		line-height: 0.95;
+	}
+	.name.noir {
+		font-family: 'League Gothic', sans-serif;
+		font-size: clamp(1.7rem, 4vw, 2.8rem);
+		line-height: 0.95;
+	}
+	.name.steampunk {
+		font-family: 'Besley', serif;
+		font-weight: 900;
+		font-size: clamp(1.15rem, 2.8vw, 1.9rem);
+		line-height: 1.4;
+	}
+	.name.deepsea {
+		font-family: 'Bellota', sans-serif;
+		font-weight: 700;
+	}
+	.name.ink {
+		font-family: 'Yuji Boku', serif;
 	}
 	.text {
 		position: relative;
