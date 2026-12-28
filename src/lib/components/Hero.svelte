@@ -1,9 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { profile, scenarios, type Scenario } from '#lib/data/content.ts';
+	import { caption, captions, Runner } from '#lib/runner.svelte.ts';
+	import Stack from './Stack.svelte';
 	import { Show } from '#lib/fireworks/show.ts';
 
-	const STEP_MS = 2800;
+	const IDLE = 'Each star is a technology I work with. Click the sky to launch one.';
+	const lines = [IDLE, ...captions(scenarios)];
 
 	let hero: HTMLElement;
 	let stage: HTMLElement;
@@ -11,49 +14,19 @@
 	let show: Show | undefined;
 	let still = false;
 
-	// Raw, because the buttons compare it by identity and a proxy would never match.
-	let active = $state.raw<Scenario | null>(null);
-	let reached = $state(-1);
-	let timers: ReturnType<typeof setTimeout>[] = [];
-
-	const stop = () => {
-		timers.forEach(clearTimeout);
-		timers = [];
-	};
-
-	function goTo(scenario: Scenario, step: number) {
-		reached = step;
-		if (step < scenario.steps.length) show?.light(scenario.steps[step].lights);
-		else show?.finale(scenario);
-	}
+	const runner = new Runner({
+		assemble: (scenario) => show?.assemble(scenario),
+		step: (scenario, i) => (scenario.steps[i] ? show?.light(scenario.steps[i].lights) : show?.finale(scenario)),
+		release: () => show?.release()
+	});
 
 	function pick(scenario: Scenario) {
-		stop();
-		if (active === scenario) return release();
-		active = scenario;
-		reached = -1;
-		show?.assemble(scenario);
-		if (still) goTo(scenario, 0);
-		else
-			for (let i = 0; i <= scenario.steps.length; i++)
-				timers.push(setTimeout(() => goTo(scenario, i), 1000 + i * STEP_MS));
+		if (runner.active === scenario) return runner.release();
+		runner.play(scenario, still);
 		// On a narrow screen the sky can be below the fold. Bring it into view.
 		const { top, bottom } = stage.getBoundingClientRect();
 		if (bottom > window.innerHeight + 80 || top < 0)
 			stage.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-	}
-
-	/** Choosing a step by hand stops the run there, to read at leisure. */
-	function revisit(scenario: Scenario, step: number) {
-		stop();
-		goTo(scenario, step);
-	}
-
-	function release() {
-		stop();
-		active = null;
-		reached = -1;
-		show?.release();
 	}
 
 	/** Clicking the sky sets off a firework. It is decoration, so it has no keyboard equivalent. */
@@ -80,7 +53,7 @@
 		seen.observe(hero);
 		hero.addEventListener('click', launch);
 		return () => {
-			stop();
+			runner.stop();
 			size.disconnect();
 			seen.disconnect();
 			show?.destroy();
@@ -94,6 +67,7 @@
 	<div class="bar">
 		<p class="font-bold">{profile.name}</p>
 		<nav aria-label="Sections">
+			<a href="/">Change flavour</a>
 			<a href="#harness">Harness</a>
 			<a href="#technologies">Technologies</a>
 			<a href="#record">Track record</a>
@@ -115,7 +89,7 @@
 						<li>
 							<button
 								type="button"
-								aria-pressed={active === scenario}
+								aria-pressed={runner.active === scenario}
 								aria-controls="caption"
 								onclick={() => pick(scenario)}>{scenario.problem}</button
 							>
@@ -128,33 +102,25 @@
 	</div>
 
 	<div class="caption bg-dusk" id="caption">
-		{#if active}
+		{#if runner.active}
 			<div class="progress">
-				{#each active.steps as step, i (step.text)}
+				{#each runner.active.steps as step, i (step.text)}
 					<button
 						type="button"
-						class={{ reached: reached >= i }}
-						aria-label="Step {i + 1} of {active.steps.length}"
-						aria-current={reached === i ? 'step' : undefined}
-						onclick={() => revisit(active!, i)}
+						class={{ reached: runner.reached >= i }}
+						aria-label="Step {i + 1} of {runner.active.steps.length}"
+						aria-current={runner.reached === i ? 'step' : undefined}
+						onclick={() => runner.revisit(i)}
 					></button>
 				{/each}
 			</div>
 		{/if}
 		<div class="line">
-			<p class="text-lead" aria-live="polite">
-				{#if !active}
-					Each star is a technology I work with. Click the sky to launch one.
-				{:else if reached < 0}
-					{active.problem}? Here’s one way in.
-				{:else if reached < active.steps.length}
-					{active.steps[reached].text}
-				{:else}
-					And it’s live. This is an example design, not a client’s system.
-				{/if}
-			</p>
-			{#if active}
-				<button type="button" class="back" onclick={release}>Back to the fireworks</button>
+			<div class="said text-lead" aria-live="polite">
+				<Stack options={lines} value={runner.active ? caption(runner.active, runner.reached) : IDLE} />
+			</div>
+			{#if runner.active}
+				<button type="button" class="back" onclick={() => runner.release()}>Back to the fireworks</button>
 			{/if}
 		</div>
 	</div>
@@ -291,7 +257,7 @@
 		justify-content: space-between;
 		gap: 0.3rem 2rem;
 	}
-	.line p {
+	.said {
 		margin: 0;
 		flex: 1 1 20rem;
 		min-width: min(100%, 15rem);

@@ -35,6 +35,15 @@ export const profile = {
 	}
 };
 
+/** The entrance shows one door for each. */
+export const flavours = [
+	{ id: 'medieval', name: 'Medieval', text: 'Stone, steel and a knight with a grudge against bad quality.' },
+	{ id: 'cyberpunk', name: 'Cyberpunk', text: 'A night flight through a neon city that runs on agents.' },
+	{ id: 'modern', name: 'Modern', text: 'Flat colour, big type and a sky full of fireworks.' }
+] as const;
+
+export type FlavourId = (typeof flavours)[number]['id'];
+
 export const groups: Group[] = [
 	{
 		id: 'agents',
@@ -217,29 +226,10 @@ export const scenarios: Scenario[] = [
 	}
 ];
 
-export const method = [
-	{
-		title: 'Sit with the people who have the problem',
-		text: 'I watch the work as it is done today, find the slowest part, and agree on the number that should move.'
-	},
-	{
-		title: 'Put something small in their hands',
-		text: 'A thin version on real data, inside your own environment. It shows what is hard before anyone has planned around it.'
-	},
-	{
-		title: 'Make it safe to depend on',
-		text: 'Evals, permissions, tracing and a way back. This is most of the work, and it is the part a demo leaves out.'
-	},
-	{
-		title: 'Leave your team able to run it',
-		text: 'Decision records, runbooks and pairing, until changing the system no longer needs me.'
-	}
-];
-
-/** Taken from the previous CV. */
+/** Taken from the previous CV. The UBS role ended in December 2026. */
 export const record = [
 	{
-		years: '2025 to now',
+		years: '2025 to 2026',
 		place: 'UBS',
 		role: 'Senior Java developer and architect',
 		text: 'Built an LLM support agent with a multi-skill toolset that cut support tickets by 30%, and connected an AI agents platform to internal tenants through Kafka.'

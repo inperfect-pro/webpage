@@ -53,13 +53,84 @@
 	unicode-range: U+0100-02BA, U+1E00-1E9F;
 }
 
+@font-face {
+	font-family: 'Grenze Gotisch';
+	src: url('./lib/fonts/grenze-gotisch-latin-wght-normal.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+	font-family: 'Grenze Gotisch';
+	src: url('./lib/fonts/grenze-gotisch-latin-ext-wght-normal.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+	unicode-range: U+0100-02BA, U+1E00-1E9F;
+}
+@font-face {
+	font-family: 'Grenze';
+	src: url('./lib/fonts/grenze-latin-400-normal.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+	font-family: 'Grenze';
+	src: url('./lib/fonts/grenze-latin-ext-400-normal.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+	unicode-range: U+0100-02BA, U+1E00-1E9F;
+}
+@font-face {
+	font-family: 'Grenze';
+	src: url('./lib/fonts/grenze-latin-600-normal.woff2') format('woff2');
+	font-weight: 600 700;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+	font-family: 'Grenze';
+	src: url('./lib/fonts/grenze-latin-ext-600-normal.woff2') format('woff2');
+	font-weight: 600 700;
+	font-display: swap;
+	unicode-range: U+0100-02BA, U+1E00-1E9F;
+}
+@font-face {
+	font-family: 'Tektur';
+	src: url('./lib/fonts/tektur-latin-wght-normal.woff2') format('woff2');
+	font-weight: 400 900;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+	font-family: 'Tektur';
+	src: url('./lib/fonts/tektur-latin-ext-wght-normal.woff2') format('woff2');
+	font-weight: 400 900;
+	font-display: swap;
+	unicode-range: U+0100-02BA, U+1E00-1E9F;
+}
+@font-face {
+	font-family: 'Saira';
+	src: url('./lib/fonts/saira-latin-wght-normal.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+	font-family: 'Saira';
+	src: url('./lib/fonts/saira-latin-ext-wght-normal.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+	unicode-range: U+0100-02BA, U+1E00-1E9F;
+}
+
 @layer base {
 	html {
 		scroll-behavior: smooth;
 		-webkit-text-size-adjust: 100%;
 	}
 	body {
-		@apply bg-white font-sans text-body text-deep;
+		@apply font-sans text-body text-deep;
 		line-height: 1.55;
 	}
 	h1,

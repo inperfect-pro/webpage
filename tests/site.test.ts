@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { groups, scenarios, techs } from '../src/lib/data/content.ts';
 import { icons } from '../src/lib/data/icons.ts';
 import { placeShells, placeSystem } from '../src/lib/fireworks/layout.ts';
-import { parts, run, type PartId } from '../src/lib/harness.ts';
+import { parts, run, verdicts, type PartId } from '../src/lib/harness.ts';
 
 const ids = new Set(techs.map((t) => t.id));
 const boxes = [
@@ -52,6 +52,12 @@ describe('harness', () => {
 	const all = (v: boolean) => Object.fromEntries(parts.map((p) => [p.id, v])) as Record<PartId, boolean>;
 	it('ships cleanly with every part on', () => expect(run(all(true)).failures).toBe(0));
 	it('fails at every step with every part off', () => expect(run(all(false)).failures).toBe(5));
+	it('lists every verdict, so the page can reserve room for it', () => {
+		for (let bits = 0; bits < 16; bits++) {
+			const on = Object.fromEntries(parts.map((p, i) => [p.id, Boolean(bits & (1 << i))])) as Record<PartId, boolean>;
+			expect(verdicts).toContain(run(on).verdict);
+		}
+	});
 	it.each(parts)('fails without $id', ({ id }) => {
 		expect(run({ ...all(true), [id]: false }).failures).toBeGreaterThan(0);
 	});

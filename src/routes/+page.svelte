@@ -1,53 +1,155 @@
 <script lang="ts">
-	import { profile } from '#lib/data/content.ts';
-	import Hero from '#lib/components/Hero.svelte';
-	import Harness from '#lib/components/Harness.svelte';
-	import Technologies from '#lib/components/Technologies.svelte';
-	import Method from '#lib/components/Method.svelte';
-	import TrackRecord from '#lib/components/TrackRecord.svelte';
-	import About from '#lib/components/About.svelte';
+	import { goto } from '$app/navigation';
+	import Door from '#lib/components/Door.svelte';
+	import Seo from '#lib/components/Seo.svelte';
+	import { flavours, profile, type FlavourId } from '#lib/data/content.ts';
 
-	const title = `${profile.name}, forward deployed engineer`;
-	const description =
-		'I put AI agents to work inside the systems you already run. Ten years of distributed systems, now with agents, harnesses and evals.';
+	const inside: Record<FlavourId, string> = { medieval: '#f3c66b', cyberpunk: '#ff2a6d', modern: '#1a2f9c' };
+
+	let entering = $state<FlavourId | null>(null);
+	let origin = $state('50% 50%');
+
+	/** Opens the door and walks through it before the page changes. */
+	function enter(event: MouseEvent, id: FlavourId) {
+		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		event.preventDefault();
+		if (entering) return;
+		const door = (event.currentTarget as HTMLElement).querySelector('.door')!.getBoundingClientRect();
+		const scene = (event.currentTarget as HTMLElement).closest('.scene')!.getBoundingClientRect();
+		origin = `${door.left + door.width / 2 - scene.left}px ${door.top + door.height * 0.55 - scene.top}px`;
+		entering = id;
+		setTimeout(() => goto(`/${id}`), 1250);
+	}
 </script>
 
-<svelte:head>
-	<title>{title}</title>
-	<meta name="description" content={description} />
-	<link rel="canonical" href={profile.url} />
-	<meta property="og:type" content="website" />
-	<meta property="og:title" content={title} />
-	<meta property="og:description" content={description} />
-	<meta property="og:url" content={profile.url} />
-	<meta property="og:image" content="{profile.url}/og.png" />
-	<meta name="twitter:card" content="summary_large_image" />
-</svelte:head>
+<Seo path="/" color="#0c0a12" />
 
-<a class="skip" href="#main">Skip to content</a>
-<Hero />
-<main id="main" tabindex="-1">
-	<Harness />
-	<Technologies />
-	<Method />
-	<TrackRecord />
-	<About />
-</main>
+<div class="hall">
+	<main id="main" tabindex="-1" class={['scene', { entering }]} style:transform-origin={origin}>
+		<div class="words">
+			<h1>Choose your flavour</h1>
+			<p class="text-lead">
+				I’m {profile.name}, a forward deployed engineer. The story is the same behind every door. The
+				world isn’t.
+			</p>
+		</div>
+		<ul>
+			{#each flavours as flavour (flavour.id)}
+				<li>
+					<a href="/{flavour.id}" onclick={(e) => enter(e, flavour.id)}>
+						<Door id={flavour.id} open={entering === flavour.id} />
+						<span class="name {flavour.id}">{flavour.name}</span>
+						<span class="text">{flavour.text}</span>
+					</a>
+				</li>
+			{/each}
+		</ul>
+	</main>
+	{#if entering}<div class="veil" style:background-color={inside[entering]}></div>{/if}
+</div>
 
 <style>
-	.skip {
+	:global(body:has(.hall)) {
+		background: #0c0a12;
+	}
+	.hall {
+		min-height: 100svh;
+		overflow: clip;
+		color: #f4f1fa;
+		background: linear-gradient(#0c0a12, #211c2e);
+	}
+	.scene {
+		--door: min(27vw, 25svh, 19rem);
+		min-height: 100svh;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-evenly;
+		gap: clamp(1.5rem, 4svh, 3rem);
+		padding: clamp(1.75rem, 5svh, 4rem) var(--spacing-gutter) clamp(1.25rem, 4svh, 3rem);
+		text-align: center;
+	}
+	.entering {
+		transform: scale(5.5);
+		transition: transform 0.95s 0.35s cubic-bezier(0.7, 0, 0.9, 0.6);
+	}
+	h1 {
+		font-size: clamp(2rem, 6.6vw, 5rem);
+	}
+	.words p {
+		max-width: 34em;
+		margin: 0.9rem auto 0;
+		line-height: 1.4;
+	}
+	/* The floor starts where the doors stand, wherever that turns out to be. */
+	ul::before {
+		content: '';
 		position: absolute;
-		left: 1rem;
-		top: -5rem;
-		z-index: 30;
-		padding: 0.6rem 1rem;
-		background: #fff;
-		color: var(--color-deep);
+		top: calc(var(--door) * 2);
+		left: -50vw;
+		width: 200vw;
+		height: 100vh;
+		background: linear-gradient(#0c0a12, #17131f);
 	}
-	.skip:focus {
-		top: 1rem;
+	ul {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(0.5rem, 3vw, 3rem);
+		width: 100%;
+		max-width: 76rem;
+		margin-inline: auto;
 	}
-	main {
-		outline: none;
+	li > a {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		outline-offset: 0.6rem;
+	}
+	a > :global(.door) {
+		width: var(--door);
+	}
+	a > :global(.torch) {
+		left: calc(50% - var(--door) * 0.66);
+		top: calc(var(--door) * 0.5);
+		width: calc(var(--door) * 0.13);
+	}
+	.name {
+		position: relative;
+		margin-top: 0.7rem;
+		font-size: clamp(1.15rem, 3.4vw, 2.3rem);
+		line-height: 1.15;
+	}
+	.name.medieval {
+		font-family: 'Grenze Gotisch', serif;
+		font-weight: 600;
+		font-size: clamp(1.4rem, 4.2vw, 2.9rem);
+		line-height: 0.92;
+	}
+	.name.cyberpunk {
+		font-family: 'Tektur', sans-serif;
+		font-weight: 700;
+	}
+	.name.modern {
+		font-family: var(--font-display);
+	}
+	.text {
+		position: relative;
+		margin-top: 0.4rem;
+		max-width: 19em;
+		font-size: clamp(0.9rem, 0.8rem + 0.4vw, 1.1rem);
+		line-height: 1.35;
+	}
+	.veil {
+		position: fixed;
+		inset: 0;
+		opacity: 0;
+		animation: fill 0.5s 0.8s forwards;
+	}
+	@keyframes fill {
+		to {
+			opacity: 1;
+		}
 	}
 </style>

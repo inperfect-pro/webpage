@@ -20,6 +20,7 @@
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^22.20.8",
+    "@types/three": "^0.188.0",
     "simple-icons": "^16.42.0",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
@@ -33,5 +34,8 @@
   },
   "overrides": {
     "tar": "^8.2.3"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
   }
 }
