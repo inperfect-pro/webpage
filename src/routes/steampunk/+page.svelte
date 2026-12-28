@@ -68,7 +68,7 @@
 			<div class="pitch">
 				<h1>I put AI agents to work inside the systems you already run.</h1>
 				<p class="text-lead">
-					I’m a forward deployed engineer. I come down to your engine room with ten years of
+					I’m a principal engineer. I come down to your engine room with over a decade of
 					distributed systems behind me, couple the new machinery to the old, and stay until both run
 					true.
 				</p>
@@ -158,7 +158,7 @@
 
 		<section id="stack">
 			<div class="inner">
-				<h2>Thirty-seven cogs I know by touch</h2>
+				<h2>Cogs I know by touch</h2>
 				<Cogs />
 			</div>
 		</section>
@@ -181,7 +181,7 @@
 					<p class="from"><span>From Jaro, engine room</span> <span>To you, wherever the noise is</span></p>
 					<div class="strips">
 						<p><span>Jarosław Krzemiński here, Jaro is quicker, stop.</span></p>
-						<p><span>Took up Java more than ten years ago, stop.</span></p>
+						<p><span>Took up Java over a decade ago, stop.</span></p>
 						<p><span>Production systems built since for banks, startups and most sizes between, stop.</span></p>
 						<p>
 							<span>Still an apprentice at heart, see <a href={profile.links.Udemy}>my Udemy profile</a> for what I’m studying, stop.</span>

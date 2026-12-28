@@ -8,7 +8,7 @@ export const fluid: Record<string, string> = {
 	agents: '#ff9166',
 	backend: '#ffd04a',
 	data: '#5ff0b0',
-	interface: '#74d3ff',
+	frontend: '#74d3ff',
 	platform: '#ffa8c8'
 };
 

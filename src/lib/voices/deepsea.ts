@@ -21,7 +21,7 @@ export const voice: Voice = {
 			'Old ship and new ship float side by side until the logbooks match.'
 		],
 		data: [
-			'Our data lies in five separate trenches',
+			'Our data lies in three separate trenches',
 			'Every change rises from each trench as it happens. Nothing gets dredged up all at once.',
 			'One sea chart (a shared schema) settles what a customer or an order is.',
 			'Locks open to the joined data, for people who already hold the right key.',

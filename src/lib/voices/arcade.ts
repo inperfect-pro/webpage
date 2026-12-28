@@ -21,7 +21,7 @@ export const voice: Voice = {
 			'Old game and new game run side by side until the scores match.'
 		],
 		data: [
-			'Our data is locked in five castles',
+			'Our data is locked in three castles',
 			'Every change pops out of each castle as it happens. No castle gets demolished.',
 			'One rulebook (a shared schema) says what a customer or an order is.',
 			'Doors open to the joined data, but only for players who already hold the key.',

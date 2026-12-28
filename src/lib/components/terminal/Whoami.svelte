@@ -4,7 +4,7 @@
 	const facts = [
 		['user', `${profile.name}, or Jaro`],
 		['role', profile.role],
-		['started in', 'Java, more than ten years ago'],
+		['started in', 'Java, over a decade ago'],
 		['last commit', `${record[0].place}, ${record[0].years}`],
 		['packages', `${techs.length} tools in ${groups.length} groups`],
 		['shell', 'yours. I work inside the systems you already run']
@@ -14,12 +14,12 @@
 <div class="who">
 	<div class="text">
 		<p>
-			I’m a forward deployed engineer. That means I don’t send a slide deck. I sit with the people who
+			I’m a principal engineer, and not the kind that sends a slide deck. I sit with the people who
 			run the system, connect AI agents to what is already there, and stay until it works on a normal
 			Tuesday.
 		</p>
 		<p>
-			Before agents it was ten years of distributed systems, for banks, startups and most sizes in
+			Before agents it was over a decade of distributed systems, for banks, startups and most sizes in
 			between. That turns out to be the useful part: an agent is only as good as the plumbing around it.
 		</p>
 	</div>

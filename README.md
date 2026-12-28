@@ -1,6 +1,6 @@
 # inperfect.pro
 
-Personal site of Jarosław Krzemiński, forward deployed engineer. SvelteKit, Svelte 5, Tailwind CSS 4, three.js and hand-written canvas scenes, prerendered and served by Vercel.
+Personal site of Jarosław Krzemiński, principal engineer. SvelteKit, Svelte 5, Tailwind CSS 4, three.js and hand-written canvas scenes, prerendered and served by Vercel.
 
 | Page | What it is |
 | --- | --- |

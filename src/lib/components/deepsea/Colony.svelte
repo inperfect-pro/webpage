@@ -40,7 +40,7 @@
 		<!-- Squid -->
 		<path class="thin" d="M34 78Q28 98 36 112T30 128M44 80Q40 100 46 120M56 80Q60 100 54 120M66 78Q72 98 64 112T70 128" />
 		<path class="body" d="M50 0Q66 8 72 24Q90 24 96 40Q88 46 82 48Q82 70 70 80Q50 90 30 80Q18 70 18 48Q12 46 4 40Q10 24 28 24Q34 8 50 0Z" />
-	{:else if kind === 'interface'}
+	{:else if kind === 'frontend'}
 		<!-- Starfish -->
 		<path
 			class="body"

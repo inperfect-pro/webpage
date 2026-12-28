@@ -59,8 +59,8 @@
 		<div class="words" bind:this={words}>
 			<h1>I put AI agents to work inside the systems you already run.</h1>
 			<p class="lead">
-				I’m a forward deployed engineer. I sit down where the work is done, look for a long time, and then
-				make few strokes. Ten years of distributed systems guide the hand.
+				I’m a principal engineer. I sit down where the work is done, look for a long time, and then
+				make few strokes. Over a decade of distributed systems guide the hand.
 			</p>
 			{#if !still}<button class="again" type="button" onclick={() => view?.again()}>Paint it again</button>{/if}
 		</div>
@@ -91,7 +91,7 @@
 				{/each}
 			</div>
 
-			<div class="pond"><SystemScene stage={InkPond} font={'700 18px "Shippori Mincho"'} {desk} /></div>
+			<div class="pond"><SystemScene stage={InkPond} font={'700 18px "BIZ UDPMincho"'} {desk} /></div>
 			<div class="tale">
 				<div class="line" aria-live="polite"><Stack options={desk.lines} value={desk.line} /></div>
 				<Steps {desk} word="Stroke" />
@@ -117,7 +117,7 @@
 		<section id="stack">
 			<div class="opening turned">
 				<div class="say">
-					<h2>Thirty-seven seals</h2>
+					<h2>A box of seals</h2>
 					<p class="lead">A seal says: I have worked with this, and I put my name to it.</p>
 				</div>
 				<div class="beside"><Ink scene={orchid} /></div>
@@ -139,7 +139,7 @@
 				<div class="say">
 					<h2>A letter, with room for yours</h2>
 					<p>
-						I’m Jarosław, or Jaro. I picked up Java more than ten years ago, and have built production systems for
+						I’m Jarosław, or Jaro. I picked up Java over a decade ago, and have built production systems for
 						banks, startups and much in between ever since.
 					</p>
 					<p>
@@ -178,7 +178,7 @@
 			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .28' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .12 0 0 0 0 .14 0 0 0 .15 -.05'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23p)'/%3E%3C/svg%3E");
 	}
 	.washi {
-		font-family: 'Shippori Mincho', Georgia, serif;
+		font-family: 'BIZ UDPMincho', Georgia, serif;
 		font-size: clamp(1.13rem, 1.03rem + 0.4vw, 1.34rem);
 		font-weight: 500;
 		line-height: 1.62;

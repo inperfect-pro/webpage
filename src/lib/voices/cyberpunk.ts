@@ -21,7 +21,7 @@ export const voice: Voice = {
 			'Old grid and new grid run in parallel until the numbers match. Then we cut over.'
 		],
 		data: [
-			'Our data’s locked in five towers',
+			'Our data’s locked in three towers',
 			'We tap each tower and stream every change out. Nobody gets evicted.',
 			'One schema for the whole block. A customer is a customer, wherever you ask.',
 			'Agents get tools to query it all, on the clearances your people already have.',

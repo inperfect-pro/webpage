@@ -21,8 +21,8 @@ export const voice: Voice = {
 			'We ran the old and the new side by side until their stories matched.'
 		],
 		data: [
-			'Five witnesses, five different stories',
-			'I had all five followed. Every change they made was on my desk in seconds.',
+			'Three witnesses, three different stories',
+			'I had all three followed. Every change they made was on my desk in seconds.',
 			'I got them to agree on one thing: what a customer is. We put it in writing. A schema.',
 			'The file was complete. Only people with the right badge got to open it.',
 			'Now you ask it straight, in plain words, and it tells you who it heard that from.'

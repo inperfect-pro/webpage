@@ -59,7 +59,7 @@
 	<div class="text">
 		<p class="big">Tell me what keeps breaking, and I’ll tell you if an agent is the answer.</p>
 		<p>
-			I’m Jaro. Jarosław, if you want it in full. I started in Java more than ten years ago, and have
+			I’m Jaro. Jarosław, if you want it in full. I started in Java over a decade ago, and have
 			since built production systems for banks, startups and most sizes in between.
 		</p>
 		<p>I update my own packages too. My <a href={profile.links.Udemy}>Udemy profile</a> shows what I’m studying.</p>

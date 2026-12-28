@@ -34,7 +34,7 @@ export const help: [string, string][] = [
 	['open <site>', 'linkedin, github, udemy or facebook'],
 	['colour <name>', `the screen: ${colours.join(', ')}`],
 	['spin <shape>', 'the thing at the top: knot, donut, cube'],
-	['clear', 'empty the screen (reset brings it back)'],
+	['clear', 'close the answers'],
 	['exit', 'leave, and pick another flavour']
 ];
 
@@ -62,7 +62,8 @@ export const lines = [
 	'exit'
 ];
 
-export const suggestions = ['help', 'run 2', 'off permissions', 'what did you do at UBS?', 'do you know Kafka?', 'colour amber', 'matrix'];
+/** Ready to press, for anyone who would rather not type. */
+export const suggestions = ['help', 'run 2', 'off permissions', 'what did you do at UBS?', 'do you know Kafka?', 'what is a harness?', 'matrix'];
 
 export const complete = (typed: string) => {
 	const start = typed.trimStart().toLowerCase();
@@ -83,6 +84,8 @@ const say = (...text: string[]): Command => ({ kind: 'say', lines: text });
 export function parse(raw: string): Command {
 	const line = raw.trim().replace(/\s+/g, ' ');
 	if (!line) return { kind: 'empty' };
+	// `-h`, `--help`, `run --help` and `jobs -h` all mean the same thing.
+	if (/(^| )(-h|-help|--help)$/i.test(line)) return { kind: 'help' };
 	const low = line.toLowerCase();
 	const [word, ...rest] = low.split(' ');
 	const arg = rest.join(' ');
@@ -94,7 +97,6 @@ export function parse(raw: string): Command {
 		case 'help':
 		case '?':
 		case 'man':
-		case '--help':
 			return { kind: 'help' };
 		case 'jobs':
 		case 'ps':
@@ -130,7 +132,7 @@ export function parse(raw: string): Command {
 		case 'pwd':
 			return say('/home/guest/inperfect.pro/terminal');
 		case 'uptime':
-			return say('up more than ten years. Load average: healthy.');
+			return say('up for over a decade. Load average: healthy.');
 		case 'make coffee':
 		case 'coffee':
 			return say('418: I am a terminal, not a teapot.');
@@ -172,7 +174,7 @@ export function parse(raw: string): Command {
 		case 'color': {
 			const colour = colours.find((c) => c === arg);
 			if (colour) return { kind: 'colour', colour };
-			if (rest.length < 2) return say(`usage: colour ${colours.join('|')}`);
+			if (rest.length < 2) return { kind: 'say', lines: ['Pick a colour for the screen.'], next: colours.map((c) => `colour ${c}`) };
 			break;
 		}
 		case 'spin':
@@ -273,7 +275,7 @@ const places: [RegExp, (typeof record)[number][]][] = [
 const jobWords: [RegExp, number][] = [
 	[/ (support|tickets?|queue|helpdesk|customer service) /, 0],
 	[/ (legacy|old code|rewrite|refactor\w*|monolith|migrat\w*) /, 1],
-	[/ (silos?|databases|five systems|integrat\w*|join\w* data|our data) /, 2],
+	[/ (silos?|databases|integrat\w*|join\w* data|our data) /, 2],
 	[/ (demo|prototype|poc|proof of concept|production|ship) /, 3]
 ];
 
@@ -306,7 +308,7 @@ const topics: [RegExp, Answer][] = [
 	],
 	[
 		/ (forward deployed|fde|who is|who s|whos|tell me about (jaro|him|yourself)|what do you do|what does (he|jaro) do|role|job title) /,
-		{ lines: ['Jaro is a forward deployed engineer: he goes to where the system already runs, connects AI agents to it, and stays until it works in production.'], next: ['whoami', 'jobs'] }
+		{ lines: ['Jaro is a principal engineer who connects AI agents to systems that already run, and stays until it works in production.'], next: ['whoami', 'jobs'] }
 	],
 	[
 		/ (contact|email|mail|phone|reach|hire|hiring|talk|call|linkedin|message|meet) /,

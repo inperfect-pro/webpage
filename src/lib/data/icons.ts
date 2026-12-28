@@ -1,8 +1,8 @@
 import {
 	siAngular, siApacheavro, siApachekafka, siClaude, siClaudecode, siCss, siDjango, siDocker,
-	siFastapi, siGit, siGithubcopilot, siGrafana, siHtml5, siHuggingface, siJavascript, siKubernetes,
-	siLangchain, siLanggraph, siModelcontextprotocol, siMongodb, siNextdotjs, siOllama,
-	siOpentelemetry, siPostgresql, siPrometheus, siPython, siReact, siRedis, siSpring, siSvelte,
+	siFastapi, siGit, siGithubcopilot, siGrafana, siHtml5, siJavascript, siKubernetes,
+	siLangchain, siLanggraph, siModelcontextprotocol, siMongodb, siNextdotjs,
+	siOpentelemetry, siPostgresql, siPrometheus, siPython, siReact, siRedis, siSpring, siSvelte, siTerraform,
 	siTimescale, siTypescript
 } from 'simple-icons';
 import { extraIcons } from './extra-icons.ts';
@@ -29,7 +29,6 @@ export const icons: Record<string, Icon> = {
 	copilot: from(siGithubcopilot),
 	grafana: from(siGrafana),
 	html: from(siHtml5),
-	huggingface: from(siHuggingface),
 	javascript: from(siJavascript),
 	kubernetes: from(siKubernetes),
 	langchain: from(siLangchain),
@@ -37,7 +36,6 @@ export const icons: Record<string, Icon> = {
 	mcp: from(siModelcontextprotocol),
 	mongodb: from(siMongodb),
 	nextjs: from(siNextdotjs),
-	ollama: from(siOllama),
 	otel: from(siOpentelemetry),
 	postgres: from(siPostgresql),
 	prometheus: from(siPrometheus),
@@ -46,6 +44,7 @@ export const icons: Record<string, Icon> = {
 	redis: from(siRedis),
 	spring: from(siSpring),
 	svelte: from(siSvelte),
+	terraform: from(siTerraform),
 	timescale: from(siTimescale),
 	typescript: from(siTypescript)
 };

@@ -38,7 +38,7 @@
 		<div class="under" data-depth="0">
 			<h1>I put AI agents to work inside the systems you already run.</h1>
 			<p class="lead">
-				I’m a forward deployed engineer. I dive to where the trouble is, with ten years of distributed systems in my
+				I’m a principal engineer. I dive to where the trouble is, with over a decade of distributed systems in my
 				tanks, and stay down until it’s fixed.
 			</p>
 			<a class="down" href="#jobs"><span aria-hidden="true"></span>Scroll to dive</a>

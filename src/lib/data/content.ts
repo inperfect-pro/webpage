@@ -5,7 +5,7 @@
  * CV. It is never shown on the page. Confirm it and drop the flag, or delete it.
  * To list them all: grep -n "placeholder: true" src/lib/data/content.ts
  */
-export type GroupId = 'agents' | 'backend' | 'data' | 'interface' | 'platform';
+export type GroupId = 'agents' | 'backend' | 'data' | 'frontend' | 'platform';
 
 export interface Tech {
 	id: string;
@@ -25,7 +25,7 @@ export interface Group {
 
 export const profile = {
 	name: 'Jarosław Krzemiński',
-	role: 'Forward deployed engineer',
+	role: 'Principal Engineer',
 	url: 'https://inperfect.pro',
 	links: {
 		LinkedIn: 'https://www.linkedin.com/in/inperfect/',
@@ -64,7 +64,7 @@ export const groups: Group[] = [
 		name: 'Backend',
 		color: '#ffc93c',
 		shell: 'peony',
-		note: 'Ten years of it, mostly microservices shaped by domain-driven design, CQRS and event sourcing.'
+		note: 'Over a decade of it, mostly microservices shaped by domain-driven design, CQRS and event sourcing.'
 	},
 	{
 		id: 'data',
@@ -74,11 +74,11 @@ export const groups: Group[] = [
 		note: 'Where an agent gets its facts, and where most integrations are won or lost.'
 	},
 	{
-		id: 'interface',
-		name: 'Interfaces',
+		id: 'frontend',
+		name: 'Frontend',
 		color: '#8cc4ff',
 		shell: 'ring',
-		note: 'Enough frontend to put a working tool in front of its users the same week.'
+		note: 'Enough of it to put a working tool in front of its users the same week.'
 	},
 	{
 		id: 'platform',
@@ -98,8 +98,8 @@ export const techs: Tech[] = [
 	{ id: 'mcp', name: 'Model Context Protocol', group: 'agents', placeholder: true },
 	{ id: 'langchain', name: 'LangChain', group: 'agents' },
 	{ id: 'langgraph', name: 'LangGraph', group: 'agents' },
-	{ id: 'huggingface', name: 'Hugging Face', group: 'agents', placeholder: true },
-	{ id: 'ollama', name: 'Ollama', group: 'agents', placeholder: true },
+	{ id: 'openspec', name: 'OpenSpec', group: 'agents' },
+	{ id: 'speckit', name: 'Spec Kit', group: 'agents' },
 
 	{ id: 'java', name: 'Java', group: 'backend' },
 	{ id: 'spring', name: 'Spring', group: 'backend' },
@@ -115,17 +115,18 @@ export const techs: Tech[] = [
 	{ id: 'redis', name: 'Redis', group: 'data' },
 	{ id: 'avro', name: 'Avro', group: 'data' },
 
-	{ id: 'typescript', name: 'TypeScript', group: 'interface' },
-	{ id: 'svelte', name: 'Svelte', group: 'interface' },
-	{ id: 'react', name: 'React', group: 'interface' },
-	{ id: 'nextjs', name: 'Next.js', group: 'interface' },
-	{ id: 'angular', name: 'Angular', group: 'interface' },
-	{ id: 'javascript', name: 'JavaScript', group: 'interface' },
-	{ id: 'html', name: 'HTML', group: 'interface' },
-	{ id: 'css', name: 'CSS', group: 'interface' },
+	{ id: 'typescript', name: 'TypeScript', group: 'frontend' },
+	{ id: 'svelte', name: 'Svelte', group: 'frontend' },
+	{ id: 'react', name: 'React', group: 'frontend' },
+	{ id: 'nextjs', name: 'Next.js', group: 'frontend' },
+	{ id: 'angular', name: 'Angular', group: 'frontend' },
+	{ id: 'javascript', name: 'JavaScript', group: 'frontend' },
+	{ id: 'html', name: 'HTML', group: 'frontend' },
+	{ id: 'css', name: 'CSS', group: 'frontend' },
 
 	{ id: 'docker', name: 'Docker', group: 'platform' },
 	{ id: 'kubernetes', name: 'Kubernetes', group: 'platform' },
+	{ id: 'terraform', name: 'Terraform', group: 'platform' },
 	{ id: 'azure', name: 'Azure', group: 'platform' },
 	{ id: 'grafana', name: 'Grafana', group: 'platform' },
 	{ id: 'prometheus', name: 'Prometheus', group: 'platform' },
@@ -142,93 +143,94 @@ export interface Scenario {
 	steps: { text: string; lights: string[] }[];
 }
 
-/** Example designs, not client work. The page says so. */
+/**
+ * Example designs, not client work. The page says so. Every edge has to be a
+ * connection that exists in practice, pointing the way the data goes. An agent
+ * framework stands for the service that is built with it.
+ */
 export const scenarios: Scenario[] = [
 	{
 		id: 'support',
 		problem: 'Support tickets keep piling up',
-		layers: [['react'], ['fastapi', 'kafka'], ['langgraph', 'mcp'], ['claude', 'postgres'], ['grafana']],
+		layers: [['react'], ['fastapi', 'kafka'], ['langgraph'], ['claude', 'mcp'], ['postgres'], ['grafana']],
 		edges: [
 			['react', 'fastapi'],
-			['react', 'kafka'],
-			['fastapi', 'langgraph'],
+			['fastapi', 'kafka'],
 			['kafka', 'langgraph'],
 			['langgraph', 'claude'],
 			['langgraph', 'mcp'],
 			['mcp', 'postgres'],
-			['claude', 'grafana'],
+			// LangGraph's checkpointer keeps every run in Postgres, which Grafana can read.
+			['langgraph', 'postgres'],
 			['postgres', 'grafana']
 		],
 		steps: [
-			{ text: 'New tickets arrive on a stream the team already runs.', lights: ['react', 'kafka', 'fastapi'] },
+			{ text: 'New tickets arrive on a stream the team already runs.', lights: ['react', 'fastapi', 'kafka'] },
 			{ text: 'An agent looks up the account through read-only tools.', lights: ['langgraph', 'mcp', 'postgres'] },
 			{ text: 'It answers the routine ones and hands over the rest with notes.', lights: ['claude', 'langgraph'] },
-			{ text: 'Every answer is traced, scored and open to review.', lights: ['grafana'] }
+			{ text: 'Every answer is saved, scored and open to review.', lights: ['postgres', 'grafana'] }
 		]
 	},
 	{
 		id: 'legacy',
 		problem: 'Nobody dares touch the legacy code',
-		layers: [['git'], ['claudecode', 'codex'], ['java', 'spring'], ['docker', 'postgres'], ['kubernetes']],
+		layers: [['git'], ['openspec'], ['claudecode', 'codex'], ['java'], ['docker', 'postgres'], ['kubernetes']],
 		edges: [
-			['git', 'claudecode'],
-			['git', 'codex'],
+			['git', 'openspec'],
+			['openspec', 'claudecode'],
+			['claudecode', 'codex'],
 			['claudecode', 'java'],
-			['codex', 'spring'],
 			['java', 'docker'],
-			['spring', 'docker'],
-			['spring', 'postgres'],
+			['docker', 'postgres'],
 			['docker', 'kubernetes']
 		],
 		steps: [
-			{ text: 'Agents map the code and write tests for what it does today.', lights: ['git', 'claudecode'] },
+			{ text: 'Agents write down what the code does today, as specs and tests.', lights: ['git', 'openspec', 'claudecode'] },
 			{ text: 'One agent changes a module while another reviews it.', lights: ['claudecode', 'codex', 'java'] },
-			{ text: 'Each change runs against a copy of the real database.', lights: ['spring', 'docker', 'postgres'] },
-			{ text: 'Old and new run side by side until the numbers match.', lights: ['kubernetes'] }
+			{ text: 'Each change runs against a copy of the real database.', lights: ['java', 'docker', 'postgres'] },
+			{ text: 'Old and new run side by side until the numbers match.', lights: ['docker', 'kubernetes'] }
 		]
 	},
 	{
 		id: 'data',
-		problem: 'Our data is stuck in five systems',
-		layers: [['mongodb', 'postgres', 'timescale'], ['kafka', 'avro'], ['python', 'mcp'], ['openai'], ['svelte']],
+		problem: 'Our data is stuck in three systems',
+		// Avro is the format of the events on Kafka, not a stop on the way.
+		layers: [['mongodb', 'postgres', 'timescale'], ['kafka'], ['python'], ['mcp'], ['openai'], ['svelte']],
 		edges: [
 			['mongodb', 'kafka'],
 			['postgres', 'kafka'],
-			['timescale', 'avro'],
+			['timescale', 'kafka'],
 			['kafka', 'python'],
-			['avro', 'python'],
 			['python', 'mcp'],
-			['python', 'openai'],
 			['mcp', 'openai'],
 			['openai', 'svelte']
 		],
 		steps: [
-			{ text: 'Changes stream out of each system, with no big migration.', lights: ['mongodb', 'postgres', 'timescale'] },
-			{ text: 'Shared schemas settle what a customer or an order is.', lights: ['kafka', 'avro'] },
+			{ text: 'Changes stream out of each system, with no big migration.', lights: ['mongodb', 'postgres', 'timescale', 'kafka'] },
+			{ text: 'Shared Avro schemas settle what a customer or an order is.', lights: ['kafka', 'python'] },
 			{ text: 'Tools expose the joined data under existing permissions.', lights: ['python', 'mcp'] },
-			{ text: 'People ask in plain language and see where answers came from.', lights: ['openai', 'svelte'] }
+			{ text: 'People ask in plain language and see where answers came from.', lights: ['mcp', 'openai', 'svelte'] }
 		]
 	},
 	{
 		id: 'demo',
 		problem: 'Our agent demo never reached production',
-		layers: [['nextjs'], ['fastapi', 'redis'], ['claude', 'langchain'], ['otel', 'docker'], ['prometheus', 'kubernetes']],
+		layers: [['nextjs', 'terraform'], ['fastapi', 'kubernetes'], ['redis', 'langchain'], ['claude', 'otel'], ['prometheus']],
 		edges: [
 			['nextjs', 'fastapi'],
 			['fastapi', 'redis'],
 			['fastapi', 'langchain'],
-			['redis', 'claude'],
 			['langchain', 'claude'],
-			['claude', 'otel'],
-			['langchain', 'docker'],
+			['langchain', 'otel'],
 			['otel', 'prometheus'],
-			['docker', 'kubernetes']
+			['terraform', 'kubernetes'],
+			['kubernetes', 'fastapi']
 		],
 		steps: [
 			{ text: 'Real failures from the demo become the first eval set.', lights: ['claude', 'langchain'] },
-			{ text: 'Limits, retries and a cache go in front of the model.', lights: ['fastapi', 'redis'] },
-			{ text: 'Every step is traced, with its cost and latency.', lights: ['otel', 'prometheus'] },
-			{ text: 'It ships to a few users first, then to everyone.', lights: ['docker', 'kubernetes', 'nextjs'] }
+			{ text: 'Limits, retries and a cache go in front of the model.', lights: ['nextjs', 'fastapi', 'redis'] },
+			{ text: 'Every step is traced, with its cost and latency.', lights: ['langchain', 'otel', 'prometheus'] },
+			{ text: 'It ships to a few users first, then to everyone.', lights: ['terraform', 'kubernetes', 'fastapi'] }
 		]
 	}
 ];
@@ -250,7 +252,7 @@ export const record = [
 	{
 		years: '2022',
 		place: 'Circle K',
-		role: 'Senior Java developer and team lead',
+		role: 'Senior Java developer',
 		text: 'Led a team of five rebuilding parts of a legacy shopping system as microservices.'
 	},
 	{
@@ -262,7 +264,7 @@ export const record = [
 	{
 		years: '2018 to 2021',
 		place: 'Autenti',
-		role: 'Tech lead and team lead',
+		role: 'Staff Engineer',
 		text: 'Built an electronic signature platform for enterprise clients, founded the architects’ guild and led the R&D team.'
 	},
 	{

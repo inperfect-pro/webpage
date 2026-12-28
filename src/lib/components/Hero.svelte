@@ -79,7 +79,7 @@
 		<div class="copy">
 			<h1>I put AI agents to work inside the systems you already run.</h1>
 			<p class="text-lead">
-				I’m a forward deployed engineer. I bring ten years of distributed systems to your team, and
+				I’m a principal engineer. I bring over a decade of distributed systems to your team, and
 				stay until the agents earn their place in it.
 			</p>
 			<div class="ask">

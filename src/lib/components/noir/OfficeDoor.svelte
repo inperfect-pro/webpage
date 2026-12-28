@@ -29,7 +29,7 @@
 		</div>
 		<div class="words">
 			<p>
-				I’m Jarosław. Most people say Jaro. I picked up Java more than ten years ago and never put it down.
+				I’m Jarosław. Most people say Jaro. I picked up Java over a decade ago and never put it down.
 				Since then I’ve built production systems for banks, startups and most things in between.
 			</p>
 			<p>

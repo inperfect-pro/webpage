@@ -15,8 +15,8 @@
 		agents: { name: 'Copper train', dark: '#7a2f14', mid: '#cb6538', bright: '#f8b390', across: 5 },
 		backend: { name: 'Brass train', dark: '#7c5118', mid: '#d09a45', bright: '#ffe2a6', across: 3 },
 		data: { name: 'Verdigris train', dark: '#1f6155', mid: '#4fa591', bright: '#a9e6d5', across: 3 },
-		interface: { name: 'Nickel train', dark: '#4c5a5b', mid: '#a3b3b3', bright: '#eef6f4', across: 4 },
-		platform: { name: 'Blued steel train', dark: '#1f3f5c', mid: '#4f82ad', bright: '#a9d2f0', across: 7 }
+		frontend: { name: 'Nickel train', dark: '#4c5a5b', mid: '#a3b3b3', bright: '#eef6f4', across: 4 },
+		platform: { name: 'Blued steel train', dark: '#1f3f5c', mid: '#4f82ad', bright: '#a9d2f0', across: 4 }
 	};
 
 	/** Lets the one name that is longer than its plate break where its words meet. */

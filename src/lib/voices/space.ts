@@ -21,7 +21,7 @@ export const voice: Voice = {
 			'Old and new fly in formation until their instruments agree. Then we undock the old one.'
 		],
 		data: [
-			'Our data is drifting on five planets',
+			'Our data is drifting on three planets',
 			'Probes beam every change home from each planet. Nobody has to relocate.',
 			'One star chart (a shared schema) settles what a customer or an order is.',
 			'Airlocks expose the joined data, and open only for people already cleared to enter.',

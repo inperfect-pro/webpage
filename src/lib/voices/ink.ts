@@ -21,7 +21,7 @@ export const voice: Voice = {
 			'Old garden and new garden grow side by side until you can’t tell their harvests apart.'
 		],
 		data: [
-			'Five wells, and no two maps agree',
+			'Three wells, and no two maps agree',
 			'A small stream leads out of each well, and carries every change. The wells stay where they are.',
 			'One word for “customer”, one word for “order”. We write them down as a schema.',
 			'Gates open on the shared pond for those who already have a key.',

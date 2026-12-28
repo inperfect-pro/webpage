@@ -7,7 +7,7 @@
 		agents: 'The talkers',
 		backend: 'The old crew',
 		data: 'The witnesses',
-		interface: 'The pretty faces',
+		frontend: 'The pretty faces',
 		platform: 'The lookouts'
 	};
 	const hats = [

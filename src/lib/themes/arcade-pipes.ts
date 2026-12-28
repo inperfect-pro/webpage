@@ -9,7 +9,7 @@ const faces: Record<string, [string, string, string]> = {
 	agents: ['#fcc419', '#fff0a8', '#c98a00'],
 	backend: ['#f58220', '#ffc48a', '#b5482a'],
 	data: ['#53e0d4', '#d0fff9', '#1f8f8a'],
-	interface: ['#ff9ec4', '#ffe0ec', '#c4517f'],
+	frontend: ['#ff9ec4', '#ffe0ec', '#c4517f'],
 	platform: ['#c9c4dc', '#ffffff', '#858194']
 };
 

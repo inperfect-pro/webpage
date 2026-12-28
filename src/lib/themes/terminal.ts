@@ -3,49 +3,44 @@ import type { Scenario } from '../data/content.ts';
 /** Everything on this page that is drawn with characters, as plain functions. */
 
 /** What travels along each connection of the example jobs, by `from>to`. */
-const payloads: Record<string, Record<string, string>> = {
+export const payloads: Record<string, Record<string, string>> = {
 	support: {
-		'react>fastapi': 'question',
-		'react>kafka': 'ticket',
-		'fastapi>langgraph': 'question',
-		'kafka>langgraph': 'ticket',
-		'langgraph>claude': 'context',
-		'langgraph>mcp': 'lookup',
+		'react>fastapi': 'ticket',
+		'fastapi>kafka': 'event',
+		'kafka>langgraph': 'event',
+		'langgraph>claude': 'prompt',
+		'langgraph>mcp': 'tool call',
 		'mcp>postgres': 'SELECT',
-		'claude>grafana': 'trace',
-		'postgres>grafana': 'metrics'
+		'langgraph>postgres': 'run log',
+		'postgres>grafana': 'scores'
 	},
 	legacy: {
-		'git>claudecode': 'old code',
-		'git>codex': 'diff',
-		'claudecode>java': 'tests',
-		'codex>spring': 'review',
+		'git>openspec': 'old code',
+		'openspec>claudecode': 'spec',
+		'claudecode>codex': 'diff',
+		'claudecode>java': 'edit',
 		'java>docker': 'build',
-		'spring>docker': 'build',
-		'spring>postgres': 'SQL',
+		'docker>postgres': 'test SQL',
 		'docker>kubernetes': 'image'
 	},
 	data: {
 		'mongodb>kafka': 'change',
 		'postgres>kafka': 'change',
-		'timescale>avro': 'reading',
-		'kafka>python': 'event',
-		'avro>python': 'schema',
-		'python>mcp': 'tools',
-		'python>openai': 'facts',
-		'mcp>openai': 'rows',
+		'timescale>kafka': 'change',
+		'kafka>python': 'Avro event',
+		'python>mcp': 'joined rows',
+		'mcp>openai': 'tool result',
 		'openai>svelte': 'answer'
 	},
 	demo: {
 		'nextjs>fastapi': 'request',
-		'fastapi>redis': 'lookup',
+		'fastapi>redis': 'cache key',
 		'fastapi>langchain': 'request',
-		'redis>claude': 'miss',
 		'langchain>claude': 'prompt',
-		'claude>otel': 'span',
-		'langchain>docker': 'build',
+		'langchain>otel': 'span',
 		'otel>prometheus': 'metrics',
-		'docker>kubernetes': 'image'
+		'terraform>kubernetes': 'cluster',
+		'kubernetes>fastapi': 'rollout'
 	}
 };
 

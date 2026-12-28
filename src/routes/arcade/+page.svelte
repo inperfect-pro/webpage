@@ -98,7 +98,7 @@
 						we’ll look at it together.
 					</p>
 					<p>
-						I’m Jarosław, or Jaro for short. I started in Java more than ten years ago, and have since
+						I’m Jarosław, or Jaro for short. I started in Java over a decade ago, and have since
 						built production systems for banks, startups and most sizes in between.
 					</p>
 					<p>

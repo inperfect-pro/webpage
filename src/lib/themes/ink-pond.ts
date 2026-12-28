@@ -274,7 +274,7 @@ export class InkPond extends MapStage {
 		ctx.globalAlpha = 0.45 + woke * 0.55;
 		this.logo(id, p.x, p.y, r * 1.12, INK);
 		ctx.globalAlpha = 1;
-		this.label(id, p.x, p.y + r * 1.42, `700 ${this.w < 500 ? 15 : 18}px "Shippori Mincho", serif`, INK, WATER);
+		this.label(id, p.x, p.y + r * 1.42, `700 ${this.w < 500 ? 15 : 18}px "BIZ UDPMincho", serif`, INK, WATER);
 	}
 }
 

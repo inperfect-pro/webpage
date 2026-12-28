@@ -21,7 +21,7 @@
 			ground: tile(['......eee.......', '..eeeeeeeeee....', 'eeeeeeeeeeeeeeee', 'eEeeeeeEeeeeeEee', 'EEEEeeEEEEEeeEEE', 'EEEEEEEEEEEEEEEE', 'EEtEEEEEEEtEEEEE', 'EEEEEEtEEEEEEtEE'], 5),
 			deco: tile(fish, 5, { left: 42, right: 46 })
 		},
-		interface: {
+		frontend: {
 			name: 'sky',
 			ground: tile(['....wwww........', '..wwwwwwww..www.', 'wwwwwwwwwwwwwwww', 'wwwwwwwwwwwwwwww', 'wwCCCwwwwwCCwwww', 'wwwwwwwCCwwwwwwC', 'CCCCCCCCCCCCCCCC', 'CCCCCCCCCCCCCCCC'], 5),
 			deco: tile(cloud, 5, { left: 26, right: 58 })

@@ -11,7 +11,7 @@
 		<div class="copy">
 			<h2>Tell me what’s stuck.</h2>
 			<p class="text-lead">
-				I’m Jarosław, or Jaro. I started in Java more than ten years ago, and have since built
+				I’m Jarosław, or Jaro. I started in Java over a decade ago, and have since built
 				production systems for banks, startups and most sizes in between. These days I work where
 				agents meet those systems.
 			</p>

@@ -11,7 +11,7 @@ export const paint: Record<string, string> = {
 	agents: '#ff7a40',
 	backend: '#f2b134',
 	data: '#3fb8af',
-	interface: '#f4efe2',
+	frontend: '#f4efe2',
 	platform: '#93a5f5'
 };
 const rnd = (n: number) => {

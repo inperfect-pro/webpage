@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Scene from '#lib/components/Scene.svelte';
 	import { profile } from '#lib/data/content.ts';
-	import { help, type Command } from '#lib/themes/terminal-agent.ts';
+	import { colours, help, type Command } from '#lib/themes/terminal-agent.ts';
 	import { Rain } from '#lib/themes/terminal-rain.ts';
 	import type { Trial } from '#lib/trial.svelte.ts';
 	import Contact from './Contact.svelte';
@@ -28,6 +28,16 @@
 		snapshot: Trial['result'];
 		onrun: (line: string) => void;
 	} = $props();
+
+	const example: Record<string, string> = {
+		'run 1..4': 'run 1',
+		'off <part>': 'off permissions',
+		'on <part>': 'on permissions',
+		'stack [group]': 'stack',
+		'open <site>': 'open linkedin',
+		'colour <name>': 'colour amber',
+		'spin <shape>': 'spin donut'
+	};
 </script>
 
 <Line command={typed} level={3} />
@@ -42,11 +52,19 @@
 		{/if}
 	{:else if command.kind === 'help'}
 		<dl>
-			{#each help as [name, text] (name)}<div><dt>{name}</dt><dd>{text}</dd></div>{/each}
+			{#each help as [name, text] (name)}
+				<div>
+					<dt>
+						<!-- Commands that need a choice first show an example of it. -->
+						<button type="button" onclick={() => onrun(example[name] ?? name)}>{name}</button>
+					</dt>
+					<dd>{text}</dd>
+				</div>
+			{/each}
 		</dl>
 		<p>
-			Up and down go through what you typed. Tab completes a line, and moves on when there is nothing to
-			complete. Anything that isn’t a command goes to a scripted agent.
+			Type one and press Enter, or press its name. You can also ask a question in plain words, and a scripted
+			agent answers. Up and down go through what you typed, and Tab completes a line.
 		</p>
 	{:else if command.kind === 'whoami'}<Whoami />
 	{:else if command.kind === 'jobs'}<Jobs />
@@ -66,7 +84,11 @@
 	{:else if command.kind === 'contact'}<Contact />
 	{:else if command.kind === 'open'}
 		<p>Opening {command.link} in a new tab. If nothing happened, <a href={profile.links[command.link]}>go to {command.link}</a>.</p>
-	{:else if command.kind === 'colour'}<p>The phosphor is {command.colour} now.</p>
+	{:else if command.kind === 'colour'}
+		<p>The screen is {command.colour} now. Change it back here, or with the buttons at the top.</p>
+		<div class="keys">
+			{#each colours as colour (colour)}<button type="button" onclick={() => onrun(`colour ${colour}`)}>colour {colour}</button>{/each}
+		</div>
 	{:else if command.kind === 'spin'}<p>The shape at the top of the page is a {command.shape} now.</p>
 	{:else if command.kind === 'matrix'}
 		<div class="rain"><Scene stage={Rain} font="20px VT323" /></div>
@@ -105,8 +127,18 @@
 		line-height: 1.25;
 	}
 	dt {
-		flex: 0 0 15ch;
+		flex: 0 0 16ch;
+	}
+	dt button {
+		font: inherit;
+		line-height: inherit;
 		color: var(--hi);
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+	}
+	dt button:hover {
+		color: var(--bg);
+		background: var(--ink);
 	}
 	dd {
 		flex: 1 1 24ch;

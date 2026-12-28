@@ -21,9 +21,9 @@ export const voice: Voice = {
 			'Old and new run in parallel until `diff` prints nothing.'
 		],
 		data: [
-			'five databases, five definitions of “customer”',
+			'three databases, three definitions of “customer”',
 			'Tail the changes out of each database. No big-bang migration.',
-			'Put one shared schema on the wire, and let the arguments end there.',
+			'Put one shared Avro schema on the wire, and let the arguments end there.',
 			'Expose the joined data as tools. Same permissions people already have.',
 			'Ask in plain language, get an answer with its sources.'
 		],

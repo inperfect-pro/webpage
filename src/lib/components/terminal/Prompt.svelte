@@ -1,8 +1,9 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { complete, suggestions, tab } from '#lib/themes/terminal-agent.ts';
 
-	/** The line at the bottom of the window. It keeps its height whatever is typed. */
-	let { onrun }: { onrun: (line: string) => void } = $props();
+	/** The line at the bottom of the window, with the answers in a pane right above it. */
+	let { onrun, children }: { onrun: (line: string) => void; children: Snippet } = $props();
 
 	let value = $state('');
 	let input: HTMLInputElement;
@@ -28,6 +29,11 @@
 		// The caret belongs at the end of the recalled line.
 		requestAnimationFrame(() => input.setSelectionRange(value.length, value.length));
 	}
+	/** Typing anywhere on the page lands in the prompt, as it would in a real terminal. */
+	function stray(e: KeyboardEvent) {
+		if (document.activeElement !== document.body || e.ctrlKey || e.metaKey || e.altKey) return;
+		if (/^[a-z?]$/i.test(e.key)) input.focus({ preventScroll: true });
+	}
 	function key(e: KeyboardEvent) {
 		if (e.isComposing) return;
 		if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
@@ -43,12 +49,16 @@
 	}
 </script>
 
+<svelte:window onkeydown={stray} />
+
 <div class="prompt" id="prompt">
+	{@render children()}
 	<div class="chips" role="group" aria-label="Suggested commands" data-overflow-ok>
+		<span class="hint">{value.trim() ? (found.length ? 'Did you mean' : '') : 'Press one'}</span>
 		{#each chips as chip (chip)}
 			<button type="button" onclick={() => run(chip)}>{chip}</button>
 		{:else}
-			<span>Press Enter to ask the scripted agent.</span>
+			<span>Press Enter, and the scripted agent will answer.</span>
 		{/each}
 	</div>
 	<form
@@ -65,7 +75,7 @@
 				bind:this={input}
 				bind:value
 				onkeydown={key}
-				placeholder="help, or ask"
+				placeholder="type help"
 				autocomplete="off"
 				autocapitalize="none"
 				spellcheck="false"
@@ -73,7 +83,7 @@
 			/>
 			<i aria-hidden="true"></i>
 		</div>
-		<button type="submit">run</button>
+		<button type="submit">Enter</button>
 	</form>
 </div>
 
@@ -97,8 +107,12 @@
 		white-space: nowrap;
 		color: var(--dim);
 	}
-	.chips button {
+	.chips button,
+	.chips span {
 		flex: none;
+	}
+	.hint:empty {
+		display: none;
 	}
 	form {
 		display: flex;

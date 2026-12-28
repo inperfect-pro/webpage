@@ -3,8 +3,9 @@ import { icons } from '../data/icons.ts';
 import { SystemStage, Track } from './stage.ts';
 
 const TAU = Math.PI * 2;
-/** Cells between towers, along the flow and across it. */
-const GAP = 2.3;
+/** Cells between towers along the flow, and across it. Wide enough that no tower hides the sign of another. */
+const GAP = 3.2;
+const ACROSS = 2;
 
 interface Tower {
 	id: string;
@@ -17,24 +18,27 @@ interface Tower {
 /** A city block seen from above. Towers rise as the job reaches them, and data runs between. */
 export class Block extends SystemStage {
 	private a = 30;
+	/** How steeply we look down. A tall, narrow screen gets a higher camera, which spreads the towers out. */
+	private tilt = 0.5;
 	private origin = { x: 0, y: 0 };
 	private towers: Tower[] = [];
 	private tracks: Track[] = [];
 	private size = { x: 1, y: 1 };
 
 	private project(gx: number, gy: number, up = 0) {
-		return { x: this.origin.x + (gx - gy) * this.a, y: this.origin.y + (gx + gy) * this.a * 0.5 - up };
+		return { x: this.origin.x + (gx - gy) * this.a, y: this.origin.y + (gx + gy) * this.a * this.tilt - up };
 	}
 
 	protected override arrange() {
 		const { layers } = this.scenario;
 		const deep = Math.max(...layers.map((l) => l.length));
-		this.size = { x: (layers.length - 1) * GAP + 1, y: (deep - 1) * GAP + 1 };
+		this.size = { x: (layers.length - 1) * GAP + 1, y: (deep - 1) * ACROSS + 1 };
 		const { x: sx, y: sy } = this.size;
 		// Fit the slanted block, its tallest tower and the labels in front into the space there is.
-		this.a = Math.min(58, (this.w - 56) / (sx + sy), (this.h - 60) / ((sx + sy) / 2 + 2.6));
+		this.a = Math.min(58, (this.w - 56) / (sx + sy), (this.h - 60) / ((sx + sy) / 2 + 2.2));
+		this.tilt = Math.max(0.5, Math.min(1.2, ((this.h - 60) / this.a - 2.2) / (sx + sy)));
 		const wide = (sx + sy) * this.a;
-		const high = ((sx + sy) / 2) * this.a;
+		const high = (sx + sy) * this.tilt * this.a;
 		this.origin = {
 			x: (this.w - wide) / 2 + sy * this.a,
 			y: (this.h - high + this.a * 2.4 - 26) / 2
@@ -45,9 +49,9 @@ export class Block extends SystemStage {
 				return {
 					id,
 					gx: i * GAP + 0.5,
-					gy: ((deep - layer.length) / 2 + j) * GAP + 0.5,
+					gy: ((deep - layer.length) / 2 + j) * ACROSS + 0.5,
 					color: groups.find((g) => g.id === group)!.color,
-					tall: 1.1 + ((i * 7 + j * 5) % 4) * 0.22
+					tall: 0.6 + ((i * 7 + j * 5) % 4) * 0.16
 				};
 			})
 		);
@@ -73,6 +77,8 @@ export class Block extends SystemStage {
 		const sorted = [...this.towers].sort((p, q) => p.gx + p.gy - q.gx - q.gy);
 		for (const t of sorted) this.tower(t);
 		for (const t of sorted) this.sign(t);
+		// Names go last, so nothing can cover one.
+		for (const t of sorted) this.name(t);
 		ctx.globalAlpha = 1;
 	}
 
@@ -167,7 +173,7 @@ export class Block extends SystemStage {
 		ctx.globalAlpha = 1;
 	}
 
-	/** The logo floats over its roof as a hologram, with the name at street level. */
+	/** The logo floats over its roof as a hologram. */
 	private sign(t: Tower) {
 		const { ctx, a } = this;
 		const woke = this.awake.get(t.id) ?? 0;
@@ -190,7 +196,13 @@ export class Block extends SystemStage {
 		ctx.fillStyle = t.color;
 		ctx.fill(new Path2D(icon.path));
 		ctx.restore();
+		ctx.globalAlpha = 1;
+	}
 
+	/** The name stands at street level. */
+	private name(t: Tower) {
+		const { ctx } = this;
+		const woke = this.awake.get(t.id) ?? 0;
 		const foot = this.project(t.gx + 0.52, t.gy + 0.52);
 		const name = t.id === 'mcp' ? 'MCP' : techs.find((x) => x.id === t.id)!.name;
 		ctx.font = `600 ${this.w < 560 ? 13 : 16}px Tektur, sans-serif`;

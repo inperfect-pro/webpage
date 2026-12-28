@@ -42,7 +42,7 @@
 		<div class="words">
 			<h1>Choose your flavour</h1>
 			<p class="text-lead">
-				I’m {profile.name}, a forward deployed engineer. Ten doors, one story. Sweep along
+				I’m {profile.name}, a principal engineer. Ten doors, one story. Sweep along
 				and pick the world you want to hear it in.
 			</p>
 		</div>

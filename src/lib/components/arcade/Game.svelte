@@ -73,7 +73,7 @@
 		<div class="pitch">
 			<h1 class="logo">
 				I put AI agents to work inside the systems you already run.
-				<span>Jaro, forward deployed engineer</span>
+				<span>Jaro, principal engineer</span>
 			</h1>
 			<p class="lead">
 				I join your team’s game, wherever you’re stuck. I connect agents to what you already have, and

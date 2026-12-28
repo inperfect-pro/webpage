@@ -27,7 +27,7 @@
 		agents: 'Guild of the Summoned',
 		backend: 'Guild of Masons',
 		data: 'Guild of Rivers',
-		interface: 'Guild of Glaziers',
+		frontend: 'Guild of Glaziers',
 		platform: 'Guild of the Watch'
 	};
 
@@ -72,7 +72,7 @@
 		<div class="scroll">
 			<h1>I put AI agents to work inside the systems you already run.</h1>
 			<p class="text-lead">
-				Hail! I’m a forward deployed engineer. I ride out to where the trouble is, with ten years of
+				Hail! I’m a principal engineer. I ride out to where the trouble is, with over a decade of
 				distributed systems in the saddlebags, and stay until Bad Quality is driven off your land.
 			</p>
 			{#if !still}
@@ -163,7 +163,7 @@
 				<img src={photo} alt={profile.name} width="900" height="900" loading="lazy" />
 				<h2>Send a raven</h2>
 				<p>
-					I’m Jarosław, or Jaro. I took up Java more than ten years ago, and have since raised production
+					I’m Jarosław, or Jaro. I took up Java over a decade ago, and have since raised production
 					systems for banks, startups and most keeps in between.
 				</p>
 				<p>

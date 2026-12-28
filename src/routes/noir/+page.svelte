@@ -17,7 +17,7 @@
 
 	const desk = new Desk(voice);
 	const story =
-		'The name’s Jaro. I’m a forward deployed engineer. When a system’s in trouble I go where it lives, put an agent on the case, and stay until the story checks out. Ten years of distributed systems taught me that much. They all leave a trail.';
+		'The name’s Jaro. I’m a principal engineer. When a system’s in trouble I go where it lives, put an agent on the case, and stay until the story checks out. Over a decade of distributed systems taught me that much. They all leave a trail.';
 
 	let hero: HTMLElement;
 	let copy: HTMLElement;
@@ -174,7 +174,7 @@
 		<section id="stack">
 			<div class="inner">
 				<h2>Round up the usual suspects</h2>
-				<p class="text-lead">Thirty-seven technologies in five line-ups. I’d know any of them in the dark.</p>
+				<p class="text-lead">Every tool I work with, in five line-ups. I’d know them in the dark.</p>
 				<Lineup />
 			</div>
 		</section>

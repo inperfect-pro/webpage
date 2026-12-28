@@ -36,7 +36,7 @@
 	<div class="text">
 		<h2>You’ve reached the bottom</h2>
 		<p>
-			I’m Jarosław, or Jaro. I first dived into Java more than ten years ago, and have since kept production systems
+			I’m Jarosław, or Jaro. I first dived into Java over a decade ago, and have since kept production systems
 			afloat for banks, startups and plenty in between.
 		</p>
 		<p>

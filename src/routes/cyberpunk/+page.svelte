@@ -100,7 +100,7 @@
 				></h1>
 			<div class="lead">
 				<p class="text-lead">
-					I’m a forward deployed engineer. I go in where the wiring is ten years deep, connect agents
+					I’m a principal engineer. I go in where the wiring is a decade deep, connect agents
 					to what’s already there, and stay until they hold.
 				</p>
 				{#if running}
@@ -188,7 +188,7 @@
 				<div class="hud">
 					<h2>Jaro is calling</h2>
 					<p class="text-lead">
-						Jarosław, if you want it in full. I started in Java more than ten years ago, and have since
+						Jarosław, if you want it in full. I started in Java over a decade ago, and have since
 						built production systems for banks, startups and most sizes in between.
 					</p>
 					<p>
@@ -465,7 +465,7 @@
 		}
 	}
 	.block {
-		height: clamp(20rem, 56vw, 46rem);
+		height: clamp(33rem, 56vw, 46rem);
 	}
 	.subtitle {
 		position: relative;

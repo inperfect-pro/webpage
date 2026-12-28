@@ -8,7 +8,7 @@ export const tincture: Record<string, string> = {
 	agents: '#a3222a',
 	backend: '#c98a12',
 	data: '#2f7a4d',
-	interface: '#2a5fa8',
+	frontend: '#2a5fa8',
 	platform: '#6f3f94'
 };
 const rnd = (n: number) => {

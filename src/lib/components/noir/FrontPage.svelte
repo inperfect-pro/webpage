@@ -8,7 +8,7 @@
 <div class="paper">
 	<div class="masthead">
 		<p class="name">The Night Record</p>
-		<p class="line"><span>Late edition</span><span>Six stories, one byline</span><span>More than ten years in print</span></p>
+		<p class="line"><span>Late edition</span><span>Six stories, one byline</span><span>Over a decade in print</span></p>
 	</div>
 	<article class="lead">
 		<h3>{lead.place}</h3>

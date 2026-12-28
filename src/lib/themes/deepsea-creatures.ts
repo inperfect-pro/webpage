@@ -7,7 +7,7 @@ export const glowOf: Record<string, string> = {
 	agents: '#ff8fd0',
 	backend: '#ffd166',
 	data: '#6ff5d6',
-	interface: '#8fd0ff',
+	frontend: '#8fd0ff',
 	platform: '#c9b0ff'
 };
 

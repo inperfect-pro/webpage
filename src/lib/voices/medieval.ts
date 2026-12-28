@@ -21,7 +21,7 @@ export const voice: Voice = {
 			'Old keep and new stand side by side until their ledgers agree.'
 		],
 		data: [
-			'Our knowledge lies in five sealed vaults',
+			'Our knowledge lies in three sealed vaults',
 			'Wagons bring word of every change out of each vault. No vault has to be torn down.',
 			'The guilds agree on one meaning for “customer” and “order”, and seal it as a schema.',
 			'Gatekeepers share the joined knowledge, and only with those who already hold a key.',

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { profile } from '#lib/data/content.ts';
 	let { path, color }: { path: string; color: string } = $props();
-	const title = `${profile.name}, forward deployed engineer`;
+	const title = `${profile.name}, principal engineer`;
 	const description =
-		'I put AI agents to work inside the systems you already run. Ten years of distributed systems, now with agents, harnesses and evals.';
+		'I put AI agents to work inside the systems you already run. Over a decade of distributed systems, now with agents, harnesses and evals.';
 </script>
 
 <svelte:head>

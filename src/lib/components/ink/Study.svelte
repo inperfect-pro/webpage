@@ -51,7 +51,7 @@
 				<div class="step"><Stack options={step.options} value={step.text} /></div>
 				<p class="context">
 					<span class="bar" aria-hidden="true"><i style:transform="scaleX({step.context / 100})"></i></span>
-					Paper used: {step.context}% (context)
+					Context used: {step.context}%
 				</p>
 			</div>
 		</li>
@@ -214,6 +214,7 @@
 	.context {
 		margin-top: auto;
 		font-size: 0.92em;
+		white-space: nowrap;
 		font-variant-numeric: tabular-nums;
 	}
 	.bar {

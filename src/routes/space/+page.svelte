@@ -94,10 +94,10 @@
 		</div>
 		<div class="lift">
 			<div class="words" bind:this={words}>
-				<h1>I’m a forward deployed engineer. I put AI agents to work inside the systems you already run.</h1>
+				<h1>I’m a principal engineer. I put AI agents to work inside the systems you already run.</h1>
 				<p class="text-lead">
 					I join your crew, dock agents to what is already in orbit, and stay on the line until they fly
-					steadily. Ten years of distributed systems came along as ballast.
+					steadily. Over a decade of distributed systems came along as ballast.
 				</p>
 				{#if !still}
 					<div class="controls">
@@ -201,7 +201,7 @@
 				<div class="hello">
 					<h2>Do you copy?</h2>
 					<p class="text-lead">
-						Jaro here, or Jarosław for the flight records. I started in Java more than ten years ago, and
+						Jaro here, or Jarosław for the flight records. I started in Java over a decade ago, and
 						have built production systems for banks, startups and most sizes in between.
 					</p>
 					<p>

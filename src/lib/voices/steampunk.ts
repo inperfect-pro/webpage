@@ -21,7 +21,7 @@ export const voice: Voice = {
 			'Both engines turn side by side until their dials agree.'
 		],
 		data: [
-			'Our figures are stuck in five separate boilers',
+			'Our figures are stuck in three separate boilers',
 			'We tap each boiler with a small pipe. Every change flows out, and no boiler is moved.',
 			'One standard thread for every fitting: a shared schema for what a customer or an order is.',
 			'Valves let people draw from the joined supply, with the keys they already carry.',
