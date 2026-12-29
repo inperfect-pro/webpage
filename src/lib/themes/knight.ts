@@ -13,19 +13,22 @@ export interface Pose {
 	guard: number;
 	/** Seconds, for breathing and cloth. */
 	time: number;
+	/** 0 to 1, how brightly he shines. Past a half, he grows wings of light. */
+	grace?: number;
 }
 
 const INK = '#1d1420';
 const STEEL = '#b9c0cc';
 const SHADE = '#7f8798';
 const LIGHT = '#e9edf4';
-const CLOTH = '#8f1d22';
+const CLOTH = '#f3ecda';
+const BLESSED = '#ffe9a3';
 const GOLD = '#e0ab2f';
 const SKIN = '#e2b08a';
 
 type Ctx = CanvasRenderingContext2D;
 
-function shape(ctx: Ctx, fill: string, path: () => void, width = 2.2) {
+export function shape(ctx: Ctx, fill: string, path: () => void, width = 2.2) {
 	ctx.beginPath();
 	path();
 	ctx.fillStyle = fill;
@@ -77,9 +80,35 @@ function swordAngle(t: number) {
 	return 0.4 - 0.9 * ((t - 0.55) / 0.45);
 }
 
-/** Draws the knight facing right, feet at the origin, about 118 units tall. */
+/** Light around the head, and wings behind the back when a prayer is answered. */
+function drawGrace(ctx: Ctx, grace: number, time: number) {
+	ctx.save();
+	const glow = ctx.createRadialGradient(0, -70, 8, 0, -70, 92);
+	glow.addColorStop(0, `rgb(255 233 163 / ${0.55 * grace})`);
+	glow.addColorStop(1, 'rgb(255 233 163 / 0)');
+	ctx.fillStyle = glow;
+	ctx.fillRect(-95, -165, 190, 190);
+	const spread = Math.max(0, grace * 2 - 1);
+	if (spread > 0) {
+		ctx.translate(-6, -80);
+		for (const far of [true, false]) {
+			for (let i = 6; i >= 0; i--) {
+				ctx.save();
+				ctx.globalAlpha = spread * (far ? 0.5 : 0.9);
+				ctx.rotate((far ? 0.25 : 0) - 0.15 + i * 0.2 * spread + Math.sin(time * 5 + i * 0.3) * 0.05);
+				shape(ctx, i % 2 ? '#fff8e0' : BLESSED, () => ctx.ellipse(-30 - i * 2.6, 0, 26 + i * 2.6, 6.5, 0, 0, 7), 0);
+				ctx.restore();
+			}
+		}
+	}
+	ctx.restore();
+}
+
+/** Draws the paladin facing right, feet at the origin, about 118 units tall. */
 export function drawKnight(ctx: Ctx, pose: Pose, armour: Armour = fullArmour) {
 	const { stride, walking, swing, guard, time } = pose;
+	const grace = pose.grace ?? 0.4;
+	if (grace > 0) drawGrace(ctx, grace, time);
 	const bob = -Math.abs(Math.cos(stride)) * 3 * walking + Math.sin(time * 2.4) * 0.8 * (1 - walking);
 	const lean = swing > 0.3 && swing < 0.75 ? 0.14 : 0.03 * walking;
 	ctx.save();
@@ -90,13 +119,19 @@ export function drawKnight(ctx: Ctx, pose: Pose, armour: Armour = fullArmour) {
 
 	// Cape
 	const flap = Math.sin(time * 5) * (2 + 5 * walking);
-	shape(ctx, '#6d1318', () => {
+	shape(ctx, '#e6dcc2', () => {
 		ctx.moveTo(-6, -84);
 		ctx.quadraticCurveTo(-24 - walking * 8, -60, -25 - walking * 16 + flap, -20);
 		ctx.quadraticCurveTo(-14 + flap * 0.4, -24, -4, -16);
 		ctx.lineTo(4, -80);
 		ctx.closePath();
 	});
+	ctx.beginPath();
+	ctx.moveTo(-23 - walking * 15 + flap, -26);
+	ctx.quadraticCurveTo(-14 + flap * 0.4, -29, -4, -22);
+	ctx.lineWidth = 3;
+	ctx.strokeStyle = GOLD;
+	ctx.stroke();
 
 	ctx.save();
 	ctx.translate(0, -44);
@@ -116,7 +151,14 @@ export function drawKnight(ctx: Ctx, pose: Pose, armour: Armour = fullArmour) {
 	if (armour.evals) {
 		ctx.save();
 		ctx.rotate(0.45);
-		shape(ctx, LIGHT, () => {
+		if (grace > 0) {
+			ctx.save();
+			ctx.shadowColor = '#ffd45c';
+			ctx.shadowBlur = 10 + grace * 22;
+			shape(ctx, BLESSED, () => ctx.rect(6, -3, 56, 6), 0);
+			ctx.restore();
+		}
+		shape(ctx, grace > 0 ? '#fff6d2' : LIGHT, () => {
 			ctx.moveTo(5, -4);
 			ctx.lineTo(58, -3.2);
 			ctx.lineTo(67, 0);
@@ -167,6 +209,7 @@ export function drawKnight(ctx: Ctx, pose: Pose, armour: Armour = fullArmour) {
 			ctx.closePath();
 		});
 	}
+	if (armour.verification) drawSun(ctx, 1, -66, 5);
 	// Tabard skirt and belt
 	shape(ctx, CLOTH, () => {
 		ctx.moveTo(-11, -48);
@@ -185,13 +228,6 @@ export function drawKnight(ctx: Ctx, pose: Pose, armour: Armour = fullArmour) {
 	ctx.translate(3, -86);
 	ctx.rotate(-lean * 0.7);
 	if (armour.context) {
-		shape(ctx, CLOTH, () => {
-			ctx.moveTo(-2, -26);
-			ctx.quadraticCurveTo(-8, -44, -22 - walking * 5, -38 + flap * 0.5);
-			ctx.quadraticCurveTo(-34 - walking * 6, -30, -28 - walking * 6, -14 + flap);
-			ctx.quadraticCurveTo(-20, -22, -8, -20);
-			ctx.closePath();
-		});
 		shape(ctx, STEEL, () => {
 			ctx.moveTo(-12, 3);
 			ctx.lineTo(-12, -16);
@@ -204,6 +240,16 @@ export function drawKnight(ctx: Ctx, pose: Pose, armour: Armour = fullArmour) {
 		shape(ctx, INK, () => ctx.rect(1, -17, 14, 4), 0);
 		shape(ctx, GOLD, () => ctx.rect(-12, -21, 24, 3), 1);
 		for (const y of [-8, -4, 0]) shape(ctx, INK, () => ctx.arc(9, y, 1.1, 0, 7), 0);
+		// A wing on the helm, where other knights wear a plume
+		for (const [x, y] of [[-34, -29], [-30, -39], [-22, -47]]) {
+			shape(ctx, CLOTH, () => {
+				ctx.moveTo(-1, -15);
+				ctx.quadraticCurveTo(x * 0.75, y * 0.55, x, y);
+				ctx.quadraticCurveTo(x * 0.3, y * 0.95, 2, -23);
+				ctx.closePath();
+			}, 1.8);
+		}
+		shape(ctx, GOLD, () => ctx.arc(-1, -18, 4, 0, 7), 1.6);
 	} else {
 		shape(ctx, SKIN, () => {
 			ctx.moveTo(-9, 3);
@@ -222,6 +268,15 @@ export function drawKnight(ctx: Ctx, pose: Pose, armour: Armour = fullArmour) {
 			ctx.closePath();
 		});
 		shape(ctx, INK, () => ctx.arc(6, -12, 1.6, 0, 7), 0);
+	}
+	if (grace > 0) {
+		ctx.globalAlpha = Math.min(1, 0.35 + grace);
+		ctx.lineWidth = 3;
+		ctx.strokeStyle = '#ffd45c';
+		ctx.beginPath();
+		ctx.ellipse(1, -48 + Math.sin(time * 2) * 1.2, 15, 4, 0, 0, 7);
+		ctx.stroke();
+		ctx.globalAlpha = 1;
 	}
 	ctx.restore();
 
@@ -244,6 +299,23 @@ export function drawKnight(ctx: Ctx, pose: Pose, armour: Armour = fullArmour) {
 	ctx.restore();
 }
 
+function drawSun(ctx: Ctx, x: number, y: number, r: number) {
+	shape(
+		ctx,
+		GOLD,
+		() => {
+			for (let i = 0; i < 16; i++) {
+				const a = (i / 16) * Math.PI * 2;
+				const d = i % 2 ? r : r * 1.75;
+				ctx.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d);
+			}
+			ctx.closePath();
+		},
+		1.2
+	);
+	shape(ctx, BLESSED, () => ctx.arc(x, y, r * 0.55, 0, 7), 0);
+}
+
 function drawShield(ctx: Ctx) {
 	const outline = () => {
 		ctx.moveTo(-17, -22);
@@ -261,4 +333,5 @@ function drawShield(ctx: Ctx) {
 	ctx.fillRect(-20, -4, 40, 7);
 	ctx.fillRect(-3.5, -30, 7, 60);
 	ctx.restore();
+	drawSun(ctx, 0, -1, 6);
 }
