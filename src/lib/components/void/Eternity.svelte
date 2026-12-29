@@ -21,7 +21,7 @@
 	<div class="words">
 		<p>There’s no devil down here. No host, no band. There’s only me, {profile.name}, and I do two shows a night.</p>
 		<p>
-			I came in the way you did. I saw a black hole with no sign on it and no documentation, and I thought: how bad
+			I came in the way you did. I saw a dark vortex with no sign on it and no documentation, and I thought: how bad
 			can it be? I’ve thought that about every system I ever opened.
 		</p>
 		<p>So I went through the door once. That’s all it takes. Now I sit here with my failures, and they know my name.</p>
@@ -65,7 +65,7 @@
 		font-family: 'Chango', sans-serif;
 		font-size: clamp(1.1rem, 0.9rem + 1vw, 1.6rem);
 		line-height: 1.3;
-		color: #ff8f6b;
+		color: #b8a6ff;
 	}
 	.scene {
 		height: clamp(24rem, 52vw, 38rem);
@@ -93,9 +93,9 @@
 		text-underline-offset: 0.25em;
 	}
 	a:hover {
-		color: #ffd23e;
+		color: #cfc4ff;
 	}
 	.small {
-		color: #d9a08a;
+		color: #aaa0d2;
 	}
 </style>

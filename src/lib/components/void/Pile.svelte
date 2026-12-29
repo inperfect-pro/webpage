@@ -37,8 +37,8 @@
 		width: min(100%, 44rem);
 		height: clamp(24rem, 48vw, 32rem);
 		margin-inline: auto;
-		background: linear-gradient(#12050700, #0b0507 90%);
-		border-inline: 0.8rem solid #0b0507;
+		background: linear-gradient(#0d0a1a00, #07050f 90%);
+		border-inline: 0.8rem solid #07050f;
 	}
 	.big {
 		margin-top: 1.4rem;

@@ -31,7 +31,7 @@
 		width: min(100%, 21rem);
 		margin-inline: auto;
 		padding-top: 1.6rem;
-		background: #6e3a1c;
+		background: #4b3f72;
 		transform: rotate(-3deg);
 	}
 	.page {
@@ -39,15 +39,15 @@
 		place-items: center;
 		aspect-ratio: 1.1;
 		align-content: center;
-		color: #1b0508;
-		background: #f6e7cf;
+		color: #0d0a1a;
+		background: #ece8fb;
 	}
 	.page b {
 		font-family: 'Chango', sans-serif;
 		font-size: clamp(2rem, 1.2rem + 3vw, 3.4rem);
 		font-weight: 400;
 		line-height: 1.1;
-		color: #a32a0c;
+		color: #4b379f;
 	}
 	.page span {
 		font-size: 1.8rem;

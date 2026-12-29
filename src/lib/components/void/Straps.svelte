@@ -43,7 +43,7 @@
 	}
 	.scene {
 		height: clamp(24rem, 50vw, 38rem);
-		background: #0b0507;
+		background: #07050f;
 	}
 	label {
 		display: grid;
@@ -71,14 +71,14 @@
 		width: 4.4rem;
 		height: 1.9rem;
 		margin-top: 0.1rem;
-		background: linear-gradient(#0b0507, #0b0507);
-		border: 2px solid #c99b6d;
+		background: linear-gradient(#07050f, #07050f);
+		border: 2px solid #8d80c2;
 	}
 	.buckle::before {
 		content: '';
 		position: absolute;
 		inset: 3px;
-		background: #8b4a22;
+		background: #5f4e96;
 		transform: scaleX(0.22);
 		transform-origin: left;
 		transition: transform 0.25s;
@@ -88,7 +88,7 @@
 		position: absolute;
 		inset: -0.35rem 0.75rem -0.35rem auto;
 		width: 1.3rem;
-		border: 4px solid #d9a63a;
+		border: 4px solid #b3a4ea;
 	}
 	input:checked + .buckle::before {
 		transform: none;

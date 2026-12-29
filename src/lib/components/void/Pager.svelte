@@ -28,9 +28,9 @@
 	.device {
 		width: min(100%, 38rem);
 		padding: clamp(1rem, 3vw, 1.8rem);
-		color: #14200c;
-		background: #b9cf7a;
-		border: solid #0b0507;
+		color: #120d24;
+		background: #bdb3ea;
+		border: solid #07050f;
 		border-width: 1.1rem 1.1rem 3rem;
 		border-radius: 1.6rem;
 		animation: buzz 0.5s;

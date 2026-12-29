@@ -3,9 +3,18 @@
 
 	/**
 	 * A row that can be swept sideways when it doesn't fit: by touch, trackpad,
-	 * arrow keys, dragging, or the two buttons, which only appear when needed.
+	 * arrow keys, dragging, the mouse wheel if asked, or the two buttons, which only appear when needed.
 	 */
-	let { label, children }: { label: string; children: Snippet } = $props();
+	let {
+		label,
+		wheel = false,
+		children
+	}: {
+		label: string;
+		/** For a row that is the whole page: the mouse wheel moves it, wherever the pointer is. */
+		wheel?: boolean;
+		children: Snippet;
+	} = $props();
 
 	let track: HTMLElement;
 	let before = $state(false);
@@ -17,8 +26,48 @@
 	}
 
 	function sweep(direction: number) {
+		halt();
+		track.classList.remove('rolling');
 		const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		track.scrollBy({ left: direction * track.clientWidth * 0.7, behavior: still ? 'auto' : 'smooth' });
+	}
+
+	/** Where the wheel wants the row to be. The row catches up a bit in every frame. */
+	let aim = 0;
+	let rolling = 0;
+
+	function roll(e: WheelEvent) {
+		// Sideways swipes already work, and with Ctrl the wheel zooms.
+		if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+		const end = track.scrollWidth - track.clientWidth;
+		const from = rolling ? aim : track.scrollLeft;
+		const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? track.clientWidth : 1;
+		const to = Math.max(0, Math.min(end, from + e.deltaY * unit));
+		// At either end the page may have the wheel, in case it is taller than the window.
+		if (Math.abs(to - from) < 1) {
+			if (rolling) e.preventDefault();
+			return;
+		}
+		e.preventDefault();
+		aim = to;
+		track.classList.add('rolling');
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			track.scrollLeft = aim;
+		} else if (!rolling) {
+			let at = track.scrollLeft;
+			const step = () => {
+				at += (aim - at) * 0.2;
+				if (Math.abs(aim - at) < 0.5) at = aim;
+				track.scrollLeft = at;
+				rolling = at === aim ? 0 : requestAnimationFrame(step);
+			};
+			rolling = requestAnimationFrame(step);
+		}
+	}
+	/** Anything else that moves the row takes over from the wheel. */
+	function halt() {
+		cancelAnimationFrame(rolling);
+		rolling = 0;
 	}
 
 	onMount(() => {
@@ -59,10 +108,15 @@
 		track.addEventListener('dragstart', nodrag);
 		addEventListener('pointermove', move);
 		addEventListener('pointerup', up);
+		track.addEventListener('pointerdown', halt);
+		track.addEventListener('keydown', halt);
+		if (wheel) addEventListener('wheel', roll, { passive: false });
 		return () => {
 			size.disconnect();
 			removeEventListener('pointermove', move);
 			removeEventListener('pointerup', up);
+			removeEventListener('wheel', roll);
+			cancelAnimationFrame(rolling);
 		};
 	});
 </script>
@@ -90,10 +144,15 @@
 	}
 	.track {
 		overflow-x: auto;
+		/* Without this, the browser also lets the row scroll up and down. */
+		overflow-y: hidden;
 		overscroll-behavior-x: contain;
 		scroll-snap-type: x proximity;
 		scroll-padding-inline: var(--spacing-gutter);
 		scrollbar-width: none;
+	}
+	.track:global(.rolling) {
+		scroll-snap-type: none;
 	}
 	.track:global(.dragging) {
 		scroll-snap-type: none;

@@ -119,7 +119,7 @@ export class Press extends Stage {
 
 	protected draw() {
 		const { ctx, w, h, r, s } = this;
-		ctx.fillStyle = '#0b0507';
+		ctx.fillStyle = '#07050f';
 		ctx.fillRect(0, h - 16, w, 16);
 		const man = (part: 'body' | 'head') => {
 			ctx.save();
@@ -146,7 +146,7 @@ export class Press extends Stage {
 			const k = (r * 1.02) / icon.size;
 			ctx.scale(k, k);
 			ctx.translate(-icon.size / 2, -icon.size / 2);
-			ctx.fillStyle = '#f6e7cf';
+			ctx.fillStyle = '#ece8fb';
 			ctx.fill(new Path2D(icon.path));
 			ctx.restore();
 		}

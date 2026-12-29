@@ -44,12 +44,12 @@
 <style>
 	.console {
 		padding: clamp(1rem, 3vw, 2rem);
-		color: #f6e7cf;
-		background: #0b0507;
-		border: 0.6rem solid #2a1009;
+		color: #ece8fb;
+		background: #07050f;
+		border: 0.6rem solid #1b1536;
 	}
 	.host {
-		color: #ff8f6b;
+		color: #b8a6ff;
 	}
 	.code {
 		margin: 0.5rem 0 1rem;
@@ -63,11 +63,11 @@
 	}
 	.code i {
 		font-style: normal;
-		color: #ff5b1f;
+		color: #8f74f5;
 	}
 	.code .hot {
-		color: #1b0508;
-		background: #ff5b1f;
+		color: #0d0a1a;
+		background: #8f74f5;
 	}
 	.code .hot i {
 		color: inherit;
@@ -82,7 +82,7 @@
 	}
 	li {
 		padding: 0.45rem 0.8rem;
-		background: #2a1009;
+		background: #1b1536;
 		transition:
 			transform 0.45s cubic-bezier(0.6, 0, 1, 0.6) calc(var(--i) * 70ms),
 			opacity 0.45s calc(var(--i) * 70ms);
@@ -94,7 +94,7 @@
 	.says {
 		margin-top: 1.1rem;
 		font-weight: 700;
-		color: #ffd23e;
+		color: #cfc4ff;
 	}
 	.acts {
 		display: flex;

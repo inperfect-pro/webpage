@@ -31,12 +31,12 @@
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr) auto;
 		align-items: center;
-		background: #0b0507;
+		background: #07050f;
 	}
 	.roller {
 		width: clamp(1.4rem, 5cqi, 3.2rem);
 		height: clamp(5.5rem, 17cqi, 11rem);
-		background: repeating-linear-gradient(#8b4a22 0 14%, #5a2c14 14% 25%);
+		background: repeating-linear-gradient(#5f4e96 0 14%, #3d3066 14% 25%);
 		background-position-y: calc(var(--spin) / 1deg * 0.2px);
 	}
 	.title {
@@ -46,7 +46,7 @@
 		line-height: 1;
 		text-align: center;
 		white-space: nowrap;
-		color: #ffd23e;
+		color: #cfc4ff;
 		transition: transform 0.15s;
 	}
 	label {
@@ -59,7 +59,7 @@
 		width: 100%;
 		height: 2.75rem;
 		margin-top: 0.3rem;
-		accent-color: #ffd23e;
+		accent-color: #cfc4ff;
 		cursor: ew-resize;
 	}
 </style>

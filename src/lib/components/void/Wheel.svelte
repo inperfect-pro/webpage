@@ -41,10 +41,10 @@
 	<div class="stand">
 		<div class="disc" style:transform="rotate({-turns * slice}deg)">
 			<svg viewBox="0 0 400 400" aria-hidden="true">
-				<circle cx="200" cy="200" r="182" fill="#2a1009" stroke="#6e3a1c" stroke-width="26" />
+				<circle cx="200" cy="200" r="182" fill="#1b1536" stroke="#4b3f72" stroke-width="26" />
 				<circle cx="200" cy="200" r="195" fill="none" stroke="#c9ccd4" stroke-width="5" stroke-dasharray="5 20.5" />
 				{#each jobs as job, i (job.short)}
-					<path d="M{point((i + 0.5) * slice, 30)}L{point((i + 0.5) * slice, 172)}" stroke="#6e3a1c" stroke-width="13" />
+					<path d="M{point((i + 0.5) * slice, 30)}L{point((i + 0.5) * slice, 172)}" stroke="#4b3f72" stroke-width="13" />
 					<text
 						transform="rotate({i * slice} 200 200)"
 						x="200"
@@ -66,7 +66,7 @@
 			</svg>
 			<canvas bind:this={canvas} width="240" height="240" aria-hidden="true"></canvas>
 		</div>
-		<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 2H36L20 36Z" fill="#ffd23e" /></svg>
+		<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 2H36L20 36Z" fill="#cfc4ff" /></svg>
 	</div>
 	<div class="talk">
 		<div class="years" role="group" aria-label="Jobs">
@@ -110,10 +110,10 @@
 	text {
 		font-family: 'Chango', sans-serif;
 		font-size: 17px;
-		fill: #c99b6d;
+		fill: #8d80c2;
 	}
 	text.on {
-		fill: #ffd23e;
+		fill: #cfc4ff;
 	}
 	.mark {
 		position: absolute;
@@ -133,11 +133,11 @@
 	.years button {
 		min-height: 2.75rem;
 		padding: 0.3rem 0.8rem;
-		border: 2px solid #c99b6d;
+		border: 2px solid #8d80c2;
 	}
 	.years [aria-pressed='true'] {
-		color: #1b0508;
-		background: #ffd23e;
-		border-color: #ffd23e;
+		color: #0d0a1a;
+		background: #cfc4ff;
+		border-color: #cfc4ff;
 	}
 </style>

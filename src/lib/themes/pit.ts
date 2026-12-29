@@ -55,8 +55,8 @@ export class Pit extends Stage {
 		const { ctx } = this;
 		const { x, y, s } = this.man;
 		const light = ctx.createLinearGradient(0, 0, 0, y);
-		light.addColorStop(0, 'rgb(255 226 150 / 0.34)');
-		light.addColorStop(1, 'rgb(255 200 110 / 0.1)');
+		light.addColorStop(0, 'rgb(206 198 244 / 0.3)');
+		light.addColorStop(1, 'rgb(150 132 230 / 0.1)');
 		ctx.fillStyle = light;
 		ctx.beginPath();
 		ctx.moveTo(x - 34 * s, 0);
@@ -72,12 +72,12 @@ export class Pit extends Stage {
 		for (let i = 0; i < 22; i++) {
 			const cx = x + ((i + 0.5) / 22 - 0.5) * 186 * s;
 			const glow = 0.5 + 0.5 * Math.sin(this.time * 1.7 + i * 2.3);
-			ctx.fillStyle = `rgb(${150 + glow * 100} ${30 + glow * 70} 12)`;
+			ctx.fillStyle = `rgb(${64 + glow * 90} ${46 + glow * 84} ${140 + glow * 110})`;
 			ctx.beginPath();
 			ctx.ellipse(cx, y + (16 + chance(i) * 7) * s, 8 * s, 6 * s, chance(i + 40) * 3, 0, TAU);
 			ctx.fill();
 		}
-		ctx.fillStyle = '#0b0507';
+		ctx.fillStyle = '#07050f';
 		ctx.fillRect(x - 98 * s, y - 1, 196 * s, 6 * s);
 		for (let i = -6; i <= 6; i++) ctx.fillRect(x + i * 15 * s - 2 * s, y, 4 * s, 12 * s);
 		ctx.fillRect(x - 100 * s, y + 24 * s, 200 * s, 9 * s);
@@ -89,7 +89,7 @@ export class Pit extends Stage {
 		for (let i = 0; i < n; i++) {
 			const t = (chance(i) + this.time * (0.05 + chance(i + 7) * 0.09)) % 1;
 			const x = chance(i + 13) * w + Math.sin(this.time + i) * 14;
-			ctx.fillStyle = `rgb(255 ${120 + chance(i + 3) * 100} 40 / ${(1 - t) * 0.85})`;
+			ctx.fillStyle = `rgb(${140 + chance(i + 3) * 80} ${124 + chance(i + 3) * 80} 255 / ${(1 - t) * 0.85})`;
 			ctx.beginPath();
 			ctx.arc(x, h * (1 - t), 1 + chance(i + 21) * 1.8, 0, TAU);
 			ctx.fill();
@@ -110,7 +110,7 @@ export class Pit extends Stage {
 				const x = i * gap + (row ? gap / 2 : 0) - gap * 0.25;
 				const y = base - laugh + chance(k + 5) * size * 0.3;
 				const r = size * (0.72 + chance(k + 9) * 0.22);
-				ctx.fillStyle = row ? '#070304' : '#17070a';
+				ctx.fillStyle = row ? '#05030b' : '#120d22';
 				ctx.beginPath();
 				ctx.arc(x, y, r, 0, TAU);
 				ctx.fill();
@@ -128,7 +128,7 @@ export class Pit extends Stage {
 					}
 				}
 				if (chance(k + 77) < 0.24 && (this.time + k) % 4.3 > 0.16) {
-					ctx.fillStyle = '#ffd23e';
+					ctx.fillStyle = '#cfc4ff';
 					for (const side of [-1, 1]) {
 						ctx.beginPath();
 						ctx.ellipse(x + side * r * 0.36, y, r * 0.17, r * 0.12, side * 0.4, 0, TAU);
@@ -183,7 +183,7 @@ export class Loop extends Pit {
 	private hole(x: number, y: number, s: number) {
 		const { ctx } = this;
 		for (let i = 0; i < 4; i++) {
-			ctx.strokeStyle = ['#7a1d0c', '#d8410f', '#ff9a3c', '#fff1d0'][i];
+			ctx.strokeStyle = ['#3a2f6e', '#6a56b8', '#a996ff', '#eee9ff'][i];
 			ctx.lineWidth = (13 - i * 3.4) * s;
 			ctx.beginPath();
 			ctx.ellipse(x, y, (40 - i) * s, (92 - i) * s, 0, this.time * (1 + i * 0.4), this.time * (1 + i * 0.4) + 5.6);

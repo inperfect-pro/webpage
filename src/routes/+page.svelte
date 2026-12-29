@@ -5,7 +5,7 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import Sweep from '#lib/components/Sweep.svelte';
 	import { flavours, profile, type FlavourId } from '#lib/data/content.ts';
-	import { Hole } from '#lib/themes/hole.ts';
+	import { Vortex } from '#lib/themes/vortex.ts';
 
 	const inside: Record<FlavourId, string> = {
 		medieval: '#f3c66b',
@@ -49,7 +49,7 @@
 			</p>
 		</div>
 		<div class="row">
-			<Sweep label="Doors">
+			<Sweep label="Doors" wheel>
 				<ul>
 					{#each flavours as flavour (flavour.id)}
 						<li>
@@ -62,8 +62,8 @@
 					{/each}
 					<!-- Nothing on the page says what this one is. Only a screen reader is told that it's there. -->
 					<li>
-						<a class="void" href="/void" aria-label="A black hole, with no sign on it" onclick={(e) => enter(e, 'void')}>
-							<span class="door"><span class="pull"><Scene stage={Hole} /></span></span>
+						<a class="void" href="/void" aria-label="A dark vortex, with no sign on it" onclick={(e) => enter(e, 'void')}>
+							<span class="door"><span class="pull"><Scene stage={Vortex} /></span></span>
 						</a>
 					</li>
 				</ul>
@@ -84,15 +84,15 @@
 		background: linear-gradient(#0c0a12, #211c2e);
 	}
 	.scene {
-		/* As tall as the window allows, and never so wide that no second door peeks in. */
-		--door: clamp(8.5rem, min(52vw, 22svh), 17rem);
+		/* What the window leaves after the words, and never so wide that no second door peeks in. */
+		--door: clamp(6rem, min(52vw, 22svh, 50svh - 13.8rem), 17rem);
 		--gap: clamp(1rem, 3.4vw, 3rem);
 		min-height: 100svh;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-evenly;
-		gap: clamp(1.5rem, 4svh, 3rem);
-		padding: clamp(1.75rem, 5svh, 4rem) 0 clamp(1.25rem, 4svh, 3rem);
+		gap: clamp(0.75rem, 2.5svh, 3rem);
+		padding: clamp(1rem, 3.5svh, 4rem) 0 clamp(0.75rem, 2.5svh, 3rem);
 		text-align: center;
 	}
 	.entering {
@@ -121,14 +121,14 @@
 		transform: scale(1.12) rotate(-9deg);
 	}
 	h1 {
-		font-size: clamp(2rem, 6.6vw, 5rem);
+		font-size: clamp(2rem, min(6.6vw, 8svh), 5rem);
 	}
 	.words {
 		padding-inline: var(--spacing-gutter);
 	}
 	.words p {
 		max-width: 34em;
-		margin: 0.9rem auto 0;
+		margin: 0.5rem auto 0;
 		line-height: 1.4;
 	}
 	/* The floor starts where the doors stand, wherever that turns out to be. */
@@ -155,9 +155,11 @@
 		width: max-content;
 		margin-inline: auto;
 		padding: 1rem var(--spacing-gutter) 0.5rem;
+		/* The light on the floor may be longer than the words on it. */
+		overflow-y: clip;
 	}
 	li {
-		width: calc(var(--door) + 1.5rem);
+		width: calc(max(var(--door), 11.5rem) + 1.5rem);
 		scroll-snap-align: center;
 	}
 	li > a {

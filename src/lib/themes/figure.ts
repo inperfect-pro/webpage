@@ -7,7 +7,7 @@ const HAIR = '#2c1d18';
 const SHIRT = '#7fb0dc';
 const FOLD = '#5587b5';
 const TROUSERS = '#23283c';
-const LEATHER = '#5a2c14';
+const LEATHER = '#3d3066';
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -121,7 +121,7 @@ export function head(ctx: Ctx, { time, pain, talks, straps }: Mood) {
 		ctx.fillRect(-19, -13, 38, 6);
 		ctx.fillRect(-22, -14, 8, 18);
 		ctx.fillRect(14, -14, 8, 18);
-		ctx.fillStyle = '#d9a63a';
+		ctx.fillStyle = '#b3a4ea';
 		ctx.fillRect(-3, -14, 6, 8);
 	}
 }
@@ -129,8 +129,8 @@ export function head(ctx: Ctx, { time, pain, talks, straps }: Mood) {
 /** The chair and the man in it, about 190 units tall, standing on 0, 0. */
 export function seated(ctx: Ctx, mood: Mood, empty = false) {
 	const { time, pain, straps = {}, mic } = mood;
-	const wood = '#6e3a1c';
-	const dark = '#43200e';
+	const wood = '#4b3f72';
+	const dark = '#2d2449';
 	// Back of the chair
 	ctx.fillStyle = dark;
 	ctx.fillRect(-43, -176, 9, 176);
@@ -201,7 +201,7 @@ export function seated(ctx: Ctx, mood: Mood, empty = false) {
 	const strap = (x: number, y: number, w: number, h: number) => {
 		ctx.fillStyle = LEATHER;
 		ctx.fillRect(x, y, w, h);
-		ctx.fillStyle = '#d9a63a';
+		ctx.fillStyle = '#b3a4ea';
 		ctx.fillRect(x + w / 2 - h / 2, y - 1.5, h, h + 3);
 		ctx.fillStyle = LEATHER;
 		ctx.fillRect(x + w / 2 - h / 2 + 2.4, y + 1, h - 4.8, h - 2);
@@ -269,9 +269,9 @@ export function flames(ctx: Ctx, x: number, y: number, width: number, height: nu
 	const step = Math.max(12, height * 0.34);
 	const n = Math.ceil(width / step);
 	const layers: [string, number, number][] = [
-		['#b3260a', 1, 1],
-		['#ff6a13', 0.7, 0.72],
-		['#ffd23e', 0.38, 0.4]
+		['#3a2a8c', 1, 1],
+		['#7659ea', 0.7, 0.72],
+		['#cfc4ff', 0.38, 0.4]
 	];
 	for (const [color, tall, wide] of layers) {
 		ctx.fillStyle = color;
