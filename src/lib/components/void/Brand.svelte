@@ -36,14 +36,14 @@
 		text-decoration: underline;
 		text-decoration-thickness: 3px;
 		text-underline-offset: 0.2em;
-		background: linear-gradient(#ff5b1f, #ffd23e) no-repeat 0 100% / 0 0.16em;
+		background: linear-gradient(#8f74f5, #cfc4ff) no-repeat 0 100% / 0 0.16em;
 		transition: background-size 0.4s;
 	}
 	.said:hover {
-		color: #ffd23e;
+		color: #cfc4ff;
 	}
 	.said.burned {
-		color: #ff8f6b;
+		color: #b8a6ff;
 		text-decoration-color: transparent;
 		background-size: 100% 0.16em;
 	}

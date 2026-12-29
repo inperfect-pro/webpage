@@ -49,7 +49,7 @@
 			</p>
 		</div>
 		<div class="row">
-			<Sweep label="Doors">
+			<Sweep label="Doors" wheel>
 				<ul>
 					{#each flavours as flavour (flavour.id)}
 						<li>

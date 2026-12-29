@@ -126,11 +126,11 @@
 	:global(body:has(.void)) {
 		background: #000;
 	}
-	/* It gets hotter on the way down, until somebody turns the lights off. */
+	/* The vortex goes on in here. It gets brighter on the way down, until somebody turns the lights off. */
 	.void {
 		overflow: clip;
-		color: #f6e7cf;
-		background: linear-gradient(#000, #1b0508 7%, #4a0c0a 45%, #8a230c 80%, #1b0508 90%, #000 96%);
+		color: #ece8fb;
+		background: linear-gradient(#000, #0d0a1a 7%, #241d47 45%, #43357f 80%, #0d0a1a 90%, #000 96%);
 	}
 	h1,
 	.void :global(h2) {
@@ -142,7 +142,7 @@
 		max-width: 17em;
 		margin-inline: auto;
 		font-size: clamp(1.8rem, 1rem + 3.7vw, 4.6rem);
-		color: #ffd23e;
+		color: #cfc4ff;
 	}
 	.void :global(h2) {
 		font-size: clamp(1.7rem, 1.1rem + 2.7vw, 3.6rem);
@@ -208,13 +208,13 @@
 		min-height: 3rem;
 		padding: 0.5rem 1.3rem;
 		font-family: 'Chango', sans-serif;
-		color: #1b0508;
-		background: #ffd23e;
+		color: #0d0a1a;
+		background: #cfc4ff;
 		transition: transform 0.12s;
 	}
 	.void :global(.act.plain) {
-		color: #f6e7cf;
-		background: #0b0507;
+		color: #ece8fb;
+		background: #07050f;
 	}
 	.void :global(.act:hover:enabled) {
 		transform: rotate(-2deg) scale(1.04);

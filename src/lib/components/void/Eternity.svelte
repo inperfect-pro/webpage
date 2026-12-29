@@ -65,7 +65,7 @@
 		font-family: 'Chango', sans-serif;
 		font-size: clamp(1.1rem, 0.9rem + 1vw, 1.6rem);
 		line-height: 1.3;
-		color: #ff8f6b;
+		color: #b8a6ff;
 	}
 	.scene {
 		height: clamp(24rem, 52vw, 38rem);
@@ -93,9 +93,9 @@
 		text-underline-offset: 0.25em;
 	}
 	a:hover {
-		color: #ffd23e;
+		color: #cfc4ff;
 	}
 	.small {
-		color: #d9a08a;
+		color: #aaa0d2;
 	}
 </style>
