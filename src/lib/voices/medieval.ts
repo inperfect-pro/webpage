@@ -55,3 +55,42 @@ export const voice: Voice = {
 		wrong: (n) => `The same champion, and ${n === 1 ? 'one blow gets' : `${n} blows get`} through.`
 	}
 };
+
+/** The wizard's shelf: one school of magic for each guild, and the lesson he reads from it. */
+export const tomes = [
+	{
+		id: 'agents',
+		name: 'Summoning',
+		cover: '#7a3fa0',
+		color: '#d6a4ff',
+		lesson: '“Any apprentice can summon a spirit. A master draws the circle around it first.”'
+	},
+	{
+		id: 'backend',
+		name: 'Alchemy',
+		cover: '#8a6410',
+		color: '#ffd45c',
+		lesson: '“Do not turn the whole mountain to gold at once. Turn one stone, then test the stone.”'
+	},
+	{
+		id: 'data',
+		name: 'Divination',
+		cover: '#1f5f9c',
+		color: '#7cc4ff',
+		lesson: '“The crystal ball knows only what flows into it. Pour in mud, and it will foretell mud.”'
+	},
+	{
+		id: 'frontend',
+		name: 'Illusion',
+		cover: '#a03058',
+		color: '#ff9fc0',
+		lesson: '“The finest illusion is no use if it appears after the audience has gone home.”'
+	},
+	{
+		id: 'platform',
+		name: 'Warding',
+		cover: '#22704a',
+		color: '#86e8b0',
+		lesson: '“Set the ward before the siege, and listen to the bells while they are still quiet.”'
+	}
+];

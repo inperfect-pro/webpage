@@ -5,7 +5,7 @@
 	import { Trial } from '#lib/trial.svelte.ts';
 	import { voice } from '#lib/voices/medieval.ts';
 
-	/** The knight wears whatever is switched on, and five blows are struck at him below. */
+	/** The paladin wears whatever is switched on, and five blows are struck at him below. */
 	const trial = new Trial(voice.harness);
 	const seal = { ok: 'Held', saved: 'Turned', failed: 'Struck' };
 	let mirror: HTMLCanvasElement;
@@ -31,7 +31,9 @@
 		ctx.beginPath();
 		ctx.ellipse(0, 3, 34, 6, 0, 0, 7);
 		ctx.fill();
-		drawKnight(ctx, { stride: 0, walking: 0, swing: 0, guard: 0, time }, trial.on);
+		// The light believes in tests. It fades with every missing piece.
+		const grace = 0.5 * (1 - trial.missing / trial.parts.length);
+		drawKnight(ctx, { stride: 0, walking: 0, swing: 0, guard: 0, time, grace }, trial.on);
 	}
 
 	$effect(() => {
@@ -93,7 +95,7 @@
 </div>
 
 <style>
-	/* The knight stands beside his armour when there is room, and above it when there isn't. */
+	/* The paladin stands beside his armour when there is room, and above it when there isn't. */
 	fieldset {
 		display: flex;
 		flex-wrap: wrap;

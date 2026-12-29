@@ -32,7 +32,7 @@ export const profile = {
 
 /** The entrance shows one door for each. */
 export const flavours = [
-	{ id: 'medieval', name: 'Medieval', text: 'Stone, steel and a knight with a grudge against bad quality.' },
+	{ id: 'medieval', name: 'Medieval', text: 'Steel, magic and a paladin with a grudge against bad quality.' },
 	{ id: 'cyberpunk', name: 'Cyberpunk', text: 'A night flight through a neon city that runs on agents.' },
 	{ id: 'modern', name: 'Modern', text: 'Flat colour, big type and a sky full of fireworks.' },
 	{ id: 'space', name: 'Space', text: 'Mission control, distress calls and a star map of everything I know.' },

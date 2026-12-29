@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import Armoury from '#lib/components/medieval/Armoury.svelte';
 	import Chronicle from '#lib/components/medieval/Chronicle.svelte';
+	import Tower from '#lib/components/medieval/Tower.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import Stack from '#lib/components/Stack.svelte';
 	import Steps from '#lib/components/Steps.svelte';
@@ -66,25 +67,29 @@
 				<a href="#harness">Armoury</a>
 				<a href="#guilds">Guilds</a>
 				<a href="#record">Chronicle</a>
+				<a href="#tower">Tower</a>
 				<a href="#contact">Contact</a>
 			</nav>
 		</div>
 		<div class="scroll">
 			<h1>I put AI agents to work inside the systems you already run.</h1>
 			<p class="text-lead">
-				Hail! I’m a principal engineer. I ride out to where the trouble is, with over a decade of
-				distributed systems in the saddlebags, and stay until Bad Quality is driven off your land.
+				Hail! I’m a principal engineer, and a paladin by oath. I ride out to where the trouble is, with
+				over a decade of distributed systems in the saddlebags, and stay until Bad Quality is driven off
+				your land.
 			</p>
 			{#if !still}
 				<div class="help">
-					<button type="button" onclick={() => quest?.strike()}>Swing the sword</button>
+					<button type="button" onclick={() => quest?.strike()}>Strike</button>
+					<button type="button" class="holy" onclick={() => quest?.smite()}>Smite</button>
+					<button type="button" class="holy" onclick={() => quest?.raiseWard()}>Raise a ward</button>
 					<button
 						type="button"
 						class="quiet"
 						onclick={() => {
 							paused = !paused;
 							quest?.setPaused(paused);
-						}}>{paused ? 'Carry on' : 'Rest the knight'}</button
+						}}>{paused ? 'Carry on' : 'Rest'}</button
 					>
 					<p>Foes slain: <strong>{slain}</strong></p>
 				</div>
@@ -117,7 +122,7 @@
 
 		<section id="harness" class="stone">
 			<div class="inner">
-				<h2>No knight rides out without a harness</h2>
+				<h2>No paladin rides out without a harness</h2>
 				<p class="text-lead">
 					A full suit of plate was called a harness. An AI agent needs one too: whatever decides what it
 					sees, what it may do, and how anyone learns it was wrong. Take a piece off and see how the same
@@ -158,6 +163,8 @@
 			</div>
 		</section>
 
+		<section id="tower"><Tower /></section>
+
 		<section id="contact" class="stone">
 			<div class="letter">
 				<img src={photo} alt={profile.name} width="900" height="900" loading="lazy" />
@@ -165,10 +172,6 @@
 				<p>
 					I’m Jarosław, or Jaro. I took up Java over a decade ago, and have since raised production
 					systems for banks, startups and most keeps in between.
-				</p>
-				<p>
-					A knight never stops training. My <a href={profile.links.Udemy}>Udemy profile</a> shows what I’m
-					studying.
 				</p>
 				<a class="wax" href={profile.links.LinkedIn}>Message me on LinkedIn</a>
 				<p class="others">
@@ -232,7 +235,7 @@
 		flex-direction: column;
 		min-height: 100svh;
 		isolation: isolate;
-		/* Room at the bottom for the fight, in proportion to how big the knight is drawn. */
+		/* Room at the bottom for the fight, in proportion to how big the paladin is drawn. */
 		padding-bottom: clamp(17rem, 31vw, 23rem);
 	}
 	.scene {
@@ -305,6 +308,13 @@
 	.help button:active {
 		transform: translateY(3px);
 		box-shadow: inset 0 0 0 2px var(--gold);
+	}
+	.help .holy {
+		color: var(--ink);
+		background: linear-gradient(#ffedb0, #e3b23a);
+	}
+	.help .holy:hover {
+		background: linear-gradient(#fff6d2, #f0c556);
 	}
 	.help .quiet {
 		background: linear-gradient(#6d6a72, #45424b);
@@ -477,6 +487,11 @@
 		to {
 			transform: skewX(1.1deg);
 		}
+	}
+	#tower {
+		color: #f4ecd2;
+		background: radial-gradient(circle at 30% 45%, #343a78, #1a1c42 60%, #121330);
+		border-top: 6px solid var(--gold);
 	}
 	.letter {
 		max-width: 44rem;

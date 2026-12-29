@@ -15,7 +15,7 @@ const pick = (n: number, salt = 0) => {
 
 interface Foe {
 	kind: MonsterKind;
-	/** Distance from the knight, in knight units. */
+	/** Distance from the paladin, in the units he is drawn in. */
 	gap: number;
 	hp: number;
 	attack: number;
@@ -24,7 +24,7 @@ interface Foe {
 	nextBlow: number;
 }
 
-/** The knight walks right for ever, and something is always in the way. */
+/** The paladin walks right for ever, and something is always in the way. */
 export class Quest {
 	slain = 0;
 	onslain: (total: number, name: string) => void = () => {};
@@ -40,6 +40,12 @@ export class Quest {
 	private struck = false;
 	private guard = 0;
 	private rest = 0;
+	/** 0 to 1 through a smite, and where the light comes down. */
+	private light = 0;
+	private lightX = 0;
+	/** Seconds of ward left. */
+	private ward = 0;
+	private blows = 0;
 	private foe: Foe;
 	private count = 0;
 	private bits: { x: number; y: number; vx: number; vy: number; age: number; life: number; size: number; color: string }[] = [];
@@ -71,6 +77,8 @@ export class Quest {
 			this.walking = 0;
 			this.swing = 0.42;
 			this.guard = 0.6;
+			this.light = 0.4;
+			this.lightX = 108;
 		}
 		this.draw();
 	}
@@ -112,6 +120,22 @@ export class Quest {
 		}
 	}
 
+	/** Light from above. With nobody in sight to punish, it blesses the paladin instead. */
+	smite() {
+		if (this.light > 0) return;
+		this.light = 0.001;
+		this.lightX = this.foeInSight ? this.foe.gap : 0;
+	}
+
+	/** A dome of light that turns blows back for a while. */
+	raiseWard() {
+		this.ward = 6;
+	}
+
+	private get foeInSight() {
+		return this.foe.dying === 0 && this.foe.gap * this.unit < this.w * 0.62;
+	}
+
 	private spawn(gap: number): Foe {
 		// Bad Quality is every other fight. The rest are its relatives.
 		const n = this.count++;
@@ -139,7 +163,7 @@ export class Quest {
 			this.swing += dt / 0.62;
 			if (!this.struck && this.swing > 0.5) {
 				this.struck = true;
-				if (fighting) this.hit();
+				if (fighting) this.hit(1);
 			}
 			if (this.swing >= 1) {
 				this.swing = 0;
@@ -147,7 +171,13 @@ export class Quest {
 			}
 		} else if (fighting) {
 			this.rest -= dt;
-			if (this.rest <= 0 && foe.attack === 0) this.strike();
+			if (this.rest <= 0 && foe.attack === 0) {
+				// Every fourth blow is a prayer.
+				if (++this.blows % 4 === 3) {
+					this.smite();
+					this.rest = 1.1;
+				} else this.strike();
+			}
 		}
 
 		if (fighting) {
@@ -161,6 +191,19 @@ export class Quest {
 				}
 			} else if ((foe.nextBlow -= dt) <= 0 && this.swing === 0) foe.attack = 0.001;
 		}
+		if (this.light > 0) {
+			const before = this.light;
+			this.light += dt / 1.3;
+			if (this.lightX && foe.dying === 0) this.lightX = foe.gap;
+			if (before < 0.3 && this.light >= 0.3) {
+				if (this.lightX && foe.dying === 0) {
+					this.hit(2);
+					if (foe.hp > 0) this.words.push({ text: 'Smitten', x: foe.gap, y: -foe.kind.size * 0.2, age: 0 });
+				} else if (!this.lightX) this.words.push({ text: 'Blessed', x: 0, y: -150, age: 0 });
+			}
+			if (this.light >= 1) this.light = 0;
+		}
+		this.ward = Math.max(0, this.ward - dt);
 		this.guard += ((foe.attack > 0 ? 1 : 0) - this.guard) * (1 - Math.exp(-14 * dt));
 
 		if (foe.dying > 0) {
@@ -195,9 +238,9 @@ export class Quest {
 		}
 	}
 
-	private hit() {
+	private hit(force: number) {
 		const { foe } = this;
-		foe.hp--;
+		foe.hp = Math.max(0, foe.hp - force);
 		foe.hurt = 1;
 		this.scatter(foe.gap - 12, -foe.kind.size * 0.55, ['#fff3c9', '#e0ab2f', '#ffffff'], 14, 170);
 		if (foe.hp > 0) return;
@@ -210,6 +253,12 @@ export class Quest {
 	}
 
 	private block() {
+		if (this.ward > 0) {
+			this.scatter(60, -66, ['#ffffff', '#ffe08a'], 16, 190);
+			this.words.push({ text: 'Turned back', x: 6, y: -152, age: 0 });
+			this.hit(1);
+			return;
+		}
 		this.scatter(34, -62, ['#ffffff', '#b9c0cc'], 10, 150);
 		this.words.push({ text: 'Blocked', x: 6, y: -136, age: 0 });
 	}
@@ -384,6 +433,81 @@ export class Quest {
 		ctx.restore();
 	}
 
+	/** How strongly the light shines right now. */
+	private get shine() {
+		return this.light ? Math.sin(Math.min(1, this.light * 1.25) * Math.PI) ** 0.6 : 0;
+	}
+
+	private beam() {
+		const { ctx, h, unit, time, lightX: x } = this;
+		const { shine } = this;
+		const top = -h / unit;
+		const half = (this.lightX ? 40 : 30) * shine;
+		ctx.save();
+		for (const [wide, strong] of [[1.5, 0.2], [1, 0.3], [0.45, 0.35]]) {
+			const fade = ctx.createLinearGradient(0, top, 0, 4);
+			fade.addColorStop(0, 'rgb(255 214 110 / 0)');
+			fade.addColorStop(0.45, `rgb(255 222 130 / ${strong * shine})`);
+			fade.addColorStop(1, `rgb(255 244 205 / ${strong * shine})`);
+			ctx.fillStyle = fade;
+			ctx.beginPath();
+			ctx.moveTo(x - half * wide * 0.55, top);
+			ctx.lineTo(x + half * wide * 0.55, top);
+			ctx.lineTo(x + half * wide, 4);
+			ctx.lineTo(x - half * wide, 4);
+			ctx.fill();
+		}
+		ctx.restore();
+		// Sparks go up in it, and a ring spreads on the ground.
+		ctx.fillStyle = '#fff6d2';
+		ctx.globalAlpha = shine;
+		for (let i = 0; i < 14; i++) {
+			const t = (time * 0.8 + pick(i, 21)) % 1;
+			ctx.fillRect(x + (pick(i, 22) - 0.5) * half * 1.7, -t * 190, 2.5, 7);
+		}
+		ctx.strokeStyle = '#ffe08a';
+		ctx.lineWidth = 3;
+		for (const k of [1, 1.5]) {
+			ctx.beginPath();
+			ctx.ellipse(x, 3, (24 + this.light * 48) * k, (5 + this.light * 8) * k, 0, 0, 7);
+			ctx.stroke();
+		}
+		ctx.globalAlpha = 1;
+	}
+
+	private dome() {
+		const { ctx, ward, time } = this;
+		ctx.save();
+		ctx.globalAlpha = Math.min(1, ward * 1.5, (6.001 - ward) * 4);
+		ctx.translate(0, 4);
+		const inside = ctx.createRadialGradient(0, -50, 30, 0, -50, 110);
+		inside.addColorStop(0, 'rgb(255 236 170 / 0.02)');
+		inside.addColorStop(1, 'rgb(255 226 130 / 0.5)');
+		const arch = () => {
+			ctx.beginPath();
+			ctx.ellipse(0, 0, 62, 146, 0, Math.PI, 0);
+		};
+		arch();
+		ctx.fillStyle = inside;
+		ctx.fill();
+		ctx.strokeStyle = '#fff1c4';
+		ctx.lineWidth = 3;
+		ctx.stroke();
+		ctx.clip();
+		ctx.strokeStyle = 'rgb(255 246 210 / 0.55)';
+		ctx.lineWidth = 1.5;
+		for (let i = -5; i < 6; i++) {
+			const x = i * 24 + ((time * 9) % 24);
+			ctx.beginPath();
+			ctx.moveTo(x - 60, 0);
+			ctx.lineTo(x + 40, -150);
+			ctx.moveTo(x + 60, 0);
+			ctx.lineTo(x - 40, -150);
+			ctx.stroke();
+		}
+		ctx.restore();
+	}
+
 	private fight() {
 		const { ctx, foe } = this;
 		const shadow = (x: number, r: number) => {
@@ -411,9 +535,12 @@ export class Quest {
 			walking: this.walking,
 			swing: this.swing,
 			guard: this.guard,
-			time: this.time
+			time: this.time,
+			grace: Math.max(0.4, this.shine, this.ward > 0 ? 0.6 : 0)
 		};
 		drawKnight(ctx, pose, fullArmour);
+		if (this.ward > 0) this.dome();
+		if (this.light > 0) this.beam();
 
 		if (foe.dying === 0) this.nameplate(foe);
 		for (const b of this.bits) {

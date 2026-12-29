@@ -5,7 +5,7 @@ Personal site of Jarosław Krzemiński, principal engineer. SvelteKit, Svelte 5,
 | Page | What it is |
 | --- | --- |
 | `/` | The entrance: a row of ten doors that can be swept sideways |
-| `/medieval` | A knight who fights Bad Quality, and a map with wagons of data |
+| `/medieval` | A paladin who fights Bad Quality, a map with wagons of data, and a wizard's tower |
 | `/cyberpunk` | A flight through a neon city (three.js, loaded only on this page) |
 | `/modern` | Fireworks (`src/lib/fireworks`) |
 | `/space` | Mission control, with a launch |
