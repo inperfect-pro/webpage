@@ -32,7 +32,7 @@
 
 		<section>
 			<div class="rant">
-				<h2>You saw a black hole with no sign on it, and you walked in</h2>
+				<h2>You saw a dark vortex with no sign on it, and you walked in</h2>
 				<p>
 					Congratulations. That’s how he picks his projects. Sit anywhere. The seats are hot, the drinks are hot, and
 					the man in the chair is medium rare.

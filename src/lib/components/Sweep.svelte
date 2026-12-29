@@ -90,6 +90,8 @@
 	}
 	.track {
 		overflow-x: auto;
+		/* Without this, the browser also lets the row scroll up and down. */
+		overflow-y: hidden;
 		overscroll-behavior-x: contain;
 		scroll-snap-type: x proximity;
 		scroll-padding-inline: var(--spacing-gutter);

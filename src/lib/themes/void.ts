@@ -2,7 +2,7 @@ import { techs } from '../data/content.ts';
 import type { PartId } from '../harness.ts';
 
 /**
- * The roast behind the black hole. The jobs and numbers are the ones in the
+ * The roast behind the vortex. The jobs and numbers are the ones in the
  * track record. Everything else is abuse.
  */
 

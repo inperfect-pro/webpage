@@ -32,7 +32,7 @@ To add a technology, add it to `techs` and give it an icon in `src/lib/data/icon
 
 ## The door without a sign
 
-The black hole at the end of the row leads to `/void`, a roast. It isn't in `flavours`, so it has no name on the entrance, and search engines are asked not to index it. Its jokes are in `src/lib/themes/void.ts` and `src/routes/void/+page.svelte`. The jobs in it follow `record`, and a test checks that none is missing.
+The dark vortex at the end of the row leads to `/void`, a roast. It isn't in `flavours`, so it has no name on the entrance, and search engines are asked not to index it. Its jokes are in `src/lib/themes/void.ts` and `src/routes/void/+page.svelte`. The jobs in it follow `record`, and a test checks that none is missing.
 
 ## Adding a flavour
 
