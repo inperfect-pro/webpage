@@ -92,6 +92,17 @@ export const alerts = [
 	{ at: '03:21', text: 'It was DNS.' }
 ];
 
+/** What each course leaves behind. */
+export const courses = [
+	'Lesson one: how to use the pause button. Forty minutes. He took notes.',
+	'Lesson two: installing everything. The video is two years old, and every version has moved. He learned three new error messages. That’s the most he’ll learn all week.',
+	'Now build a to-do app. It’s his ninth. “Finish the course” isn’t on any of them.',
+	'Six services, a queue and a gateway, all to say hello to one user. He took that one straight to work.',
+	'The complete guide to AI. Complete! It was out of date before the man had finished saying hello.',
+	'He watched the last ten hours at double speed. Now he knows nothing, but faster.',
+	'And you get a certificate. It proves that a video played in a room. That’s a very well-qualified room.'
+];
+
 export const escapes = [
 	'Go on, then. Press it. I always do.',
 	'Out through the right, in through the left. I’ve drawn the diagram. It’s a circle.',

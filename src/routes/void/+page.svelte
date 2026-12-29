@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Scene from '#lib/components/Scene.svelte';
 	import Brand from '#lib/components/void/Brand.svelte';
+	import Courses from '#lib/components/void/Courses.svelte';
 	import Eternity from '#lib/components/void/Eternity.svelte';
 	import Friday from '#lib/components/void/Friday.svelte';
 	import Pager from '#lib/components/void/Pager.svelte';
@@ -95,6 +96,18 @@
 				</p>
 			</div>
 			<Pile />
+		</section>
+
+		<section>
+			<div class="rant">
+				<h2>And he’s still learning</h2>
+				<p>
+					Over a decade in the trade, and he pays a stranger with a ring light to explain it to him again. It used to
+					cost 200, today it’s 12, and the sale ends tonight. It’s ended tonight every night for years.
+				</p>
+				<p>He buys them the way other people buy running shoes. So we got him a funnel. It saves time.</p>
+			</div>
+			<Courses />
 		</section>
 
 		<section>
